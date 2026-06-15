@@ -1,0 +1,525 @@
+/* ── Container ──────────────────────────────────────────────── */
+.tour-wrap {
+  border: 2px solid var(--black);
+  margin-bottom: 40px;
+  background: var(--white);
+}
+
+/* ── Screen ─────────────────────────────────────────────────── */
+.tour-screen {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--grey-50);
+}
+
+/* ── Frames ─────────────────────────────────────────────────── */
+.frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* ── Mock nav ───────────────────────────────────────────────── */
+.mock-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 36px;
+  background: var(--white);
+  border-bottom: 1.5px solid var(--black);
+  flex-shrink: 0;
+}
+
+.mock-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--black);
+}
+
+.mock-mark {
+  width: 20px; height: 20px;
+  background: var(--black);
+  color: var(--white);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mock-links {
+  font-size: 10px;
+  color: var(--grey-500);
+  letter-spacing: 0.5px;
+}
+
+.mock-links u { color: var(--black); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--black); }
+
+/* ── Mock body ──────────────────────────────────────────────── */
+.mock-body {
+  padding: 14px 18px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.mock-body-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.mock-page-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--black);
+}
+
+.mock-muted { color: var(--grey-400); font-weight: 400; letter-spacing: 0; }
+
+/* ── Upload zone ────────────────────────────────────────────── */
+.mock-upload-zone {
+  border: 2px dashed var(--grey-300);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mock-upload-icon { font-size: 20px; color: var(--grey-400); margin-bottom: 4px; }
+.mock-upload-text { font-size: 12px; font-weight: 700; color: var(--black); margin-bottom: 2px; }
+.mock-upload-hint { font-size: 10px; color: var(--grey-500); font-family: var(--mono); }
+
+/* ── Summary line ───────────────────────────────────────────── */
+.mock-summary {
+  font-size: 11px;
+  color: var(--grey-500);
+  font-family: var(--mono);
+  margin-bottom: 10px;
+}
+
+.mock-green  { color: var(--green);  font-weight: 700; }
+.mock-amber  { color: var(--amber);  font-weight: 700; }
+
+/* ── Mock table ─────────────────────────────────────────────── */
+.mock-table { border: 1px solid var(--border-light); font-size: 11px; }
+
+.mock-thead {
+  display: grid;
+  grid-template-columns: 70px 1fr 120px 60px;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--grey-100);
+  border-bottom: 1.5px solid var(--black);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mock-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 120px 60px;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mock-row:last-child { border-bottom: none; }
+
+.mock-row-dim { opacity: 0.5; color: var(--grey-500); }
+
+/* ── Alert-specific rows ────────────────────────────────────── */
+.mock-alert-new {
+  background: var(--white);
+  font-weight: 600;
+  grid-template-columns: 16px 1fr 60px 50px;
+}
+
+.mock-alert-detail {
+  padding: 10px 14px;
+  background: var(--grey-50);
+  border-top: 1px solid var(--border-light);
+  border-left: 3px solid var(--black);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s, max-height 0.3s;
+}
+
+/* ── Stats row ──────────────────────────────────────────────── */
+.mock-stats-row {
+  display: flex;
+  gap: 1px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--black);
+  background: var(--black);
+}
+
+.mock-stat {
+  background: var(--white);
+  padding: 8px 14px;
+  flex: 1;
+}
+
+.mock-stat-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--grey-500); margin-bottom: 2px; }
+.mock-stat-val   { font-size: 22px; font-weight: 800; color: var(--black); letter-spacing: -1px; }
+.mock-stat-val.amber { color: var(--amber); }
+
+/* ── Alert card (frame 4) ───────────────────────────────────── */
+.mock-alert-card {
+  border: 1.5px solid var(--black);
+  padding: 14px 16px;
+  background: var(--white);
+}
+
+/* ── Detail content ─────────────────────────────────────────── */
+.mock-detail-label {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.mock-detail-items { font-size: 11px; color: var(--grey-700); line-height: 1.6; }
+
+/* ── Feedback row ───────────────────────────────────────────── */
+.mock-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+.mock-feedback-label { font-size: 10px; color: var(--grey-500); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.mock-fb-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1.5px solid var(--black);
+  background: var(--white);
+  cursor: default;
+  font-family: var(--font);
+}
+
+.mock-fb-btn.yes { background: var(--black); color: var(--white); }
+
+.mock-action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  opacity: 0;
+}
+
+.mock-select {
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--black);
+  background: var(--white);
+  font-family: var(--font);
+  flex: 1;
+}
+
+.mock-btn {
+  display: inline-block;
+  padding: 7px 14px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: default;
+  margin-top: 12px;
+}
+
+.mock-btn-sm {
+  padding: 4px 10px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  border: none;
+  cursor: default;
+  font-family: var(--font);
+}
+
+/* ── Badges ─────────────────────────────────────────────────── */
+.mock-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  border: 1px solid currentColor;
+}
+
+.mock-badge.high    { color: var(--green);  background: var(--green-bg); }
+.mock-badge.med     { color: var(--amber);  background: var(--amber-bg); }
+.mock-badge.low     { color: var(--red);    background: var(--red-bg);   }
+.mock-badge.new     { color: var(--black);  background: var(--white);    border-color: var(--black); }
+
+.mock-badge-outline { font-size: 9px; font-weight: 700; color: var(--grey-500); border: 1px solid var(--grey-300); padding: 2px 6px; }
+
+/* ── Pipeline (frame 2) ─────────────────────────────────────── */
+.mock-pipeline-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--grey-500);
+}
+
+.mock-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--black);
+  overflow: hidden;
+  width: 100%;
+}
+
+.mock-pipe-step {
+  flex: 1;
+  padding: 10px 8px;
+  background: var(--grey-50);
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  border-right: 1px solid var(--border-light);
+  color: var(--grey-400);
+}
+
+.mock-pipe-step:last-child { border-right: none; }
+.mock-pipe-active { background: var(--black) !important; color: var(--white) !important; }
+.mock-pipe-sub { font-size: 9px; font-weight: 400; color: var(--grey-400); margin-top: 2px; }
+.mock-pipe-active .mock-pipe-sub { color: rgba(255,255,255,.6); }
+
+.mock-pipe-icon { font-size: 9px; margin-bottom: 3px; }
+.mock-pipe-arrow { font-size: 12px; color: var(--grey-400); flex-shrink: 0; padding: 0 2px; }
+
+/* ── Ping animation (frame 2) ───────────────────────────────── */
+.mock-ping-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mock-ping-dot {
+  width: 28px; height: 28px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  position: relative;
+}
+
+.mock-ping-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--black);
+  border-radius: 50%;
+  animation: ping 1.6s ease-out infinite;
+}
+
+.mock-ping-ring.delay { animation-delay: 0.8s; }
+
+@keyframes ping {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.mock-mono { font-family: var(--mono); font-size: 10px; }
+
+/* ── Pause overlay ──────────────────────────────────────────── */
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.pause-overlay.visible { opacity: 1; }
+
+.pause-icon {
+  font-size: 32px;
+  color: var(--white);
+  letter-spacing: 4px;
+}
+
+/* ── Controls ───────────────────────────────────────────────── */
+.tour-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1.5px solid var(--black);
+  background: var(--white);
+}
+
+.ctrl-btn {
+  background: none;
+  border: 1.5px solid var(--black);
+  width: 28px; height: 28px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  transition: background 0.1s;
+}
+
+.ctrl-btn:hover { background: var(--black); color: var(--white); }
+.play-btn { width: 36px; font-size: 14px; }
+
+.frame-dots { display: flex; gap: 6px; align-items: center; }
+
+.dot {
+  width: 8px; height: 8px;
+  border: 1.5px solid var(--black);
+  background: var(--white);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+
+.dot.active  { background: var(--black); }
+.dot:hover   { background: var(--grey-400); }
+
+/* ── Footer + progress ──────────────────────────────────────── */
+.tour-footer {
+  padding: 6px 16px;
+  border-top: 1px solid var(--border-light);
+  background: var(--grey-50);
+}
+
+.frame-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--grey-500);
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--grey-200);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--black);
+  transition: width 0.03s linear;
+}
+
+/* ── Per-frame entrance animations ──────────────────────────── */
+
+/* Frame 1 table rows stagger in */
+.frame.active .anim-row-1 { animation: rowIn 0.3s ease 0.3s forwards; }
+.frame.active .anim-row-2 { animation: rowIn 0.3s ease 0.5s forwards; }
+.frame.active .anim-row-3 { animation: rowIn 0.3s ease 0.7s forwards; }
+.frame.active .anim-row-4 { animation: rowIn 0.3s ease 0.9s forwards; }
+
+@keyframes rowIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Frame 2 pipeline steps reveal */
+.frame.active .anim-arrow-1 { animation: fadeIn 0.4s ease 0.6s both; }
+.frame.active .anim-step-2  { animation: stepIn 0.4s ease 0.7s both; }
+.frame.active .anim-arrow-2 { animation: fadeIn 0.4s ease 1.2s both; }
+.frame.active .anim-step-3  { animation: stepIn 0.4s ease 1.3s both; }
+.frame.active .anim-arrow-3 { animation: fadeIn 0.4s ease 1.8s both; }
+.frame.active .anim-step-4  { animation: stepIn 0.4s ease 1.9s both; }
+
+@keyframes stepIn {
+  from { opacity: 0.2; }
+  to   { opacity: 1; color: var(--black); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Frame 3 alert row + detail expand */
+.frame.active .anim-alert {
+  animation: rowIn 0.4s ease 0.4s forwards;
+}
+
+.frame.active .anim-detail {
+  animation: detailIn 0.4s ease 0.9s forwards;
+}
+
+@keyframes detailIn {
+  to { opacity: 1; max-height: 120px; }
+}
+
+/* Frame 4 feedback button highlight + action row */
+.frame.active .anim-fb-yes {
+  animation: btnHighlight 0.3s ease 0.6s both;
+}
+
+.frame.active .anim-action {
+  animation: actionIn 0.4s ease 1.1s forwards;
+}
+
+@keyframes btnHighlight {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes actionIn {
+  to { opacity: 1; }
+}

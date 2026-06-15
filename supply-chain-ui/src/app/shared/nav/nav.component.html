@@ -1,0 +1,32 @@
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="brand-mark">H</div>
+    <div class="brand-text">
+      <span class="brand-product">HERMES</span>
+      <span class="brand-company">Odyssean Labs</span>
+    </div>
+    <span class="beta-badge">BETA</span>
+  </div>
+
+  <div class="topnav-links">
+    <a routerLink="/alerts"     routerLinkActive="active">Alerts</a>
+    <a routerLink="/upload"     routerLinkActive="active">Upload</a>
+    <a routerLink="/sku-status" routerLinkActive="active">SKU Status</a>
+    <a routerLink="/help"       routerLinkActive="active">Help</a>
+  </div>
+
+  <div class="topnav-right">
+    <div class="store-selector">
+      <label for="navStoreId">Store</label>
+      <input
+        id="navStoreId"
+        type="text"
+        [(ngModel)]="storeId"
+        (change)="onStoreChange()"
+        placeholder="store-id"
+        autocomplete="off">
+    </div>
+    <span class="user-chip">{{ auth.getUsername() }}</span>
+    <button class="btn btn-sm btn-secondary nav-signout" (click)="auth.logout()">Sign out</button>
+  </div>
+</nav>

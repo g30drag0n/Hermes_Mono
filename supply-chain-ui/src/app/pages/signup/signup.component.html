@@ -1,0 +1,78 @@
+<div class="login-wrap">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <div class="login-mark">H</div>
+      <div class="login-brand-text">
+        <span class="login-product">HERMES</span>
+        <span class="login-company">Odyssean Labs</span>
+      </div>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <!-- Success state -->
+    <div *ngIf="submitted" class="success-state">
+      <div class="success-icon">&#10003;</div>
+      <h2 class="success-title">Request received</h2>
+      <p class="success-body">
+        Your account request has been submitted. An Odyssean Labs admin will
+        review your request and reach out to <strong>{{ email }}</strong> within one business day.
+      </p>
+      <a routerLink="/login" class="btn btn-primary btn-full" style="margin-top:24px;justify-content:center">
+        Back to Sign In
+      </a>
+    </div>
+
+    <!-- Form -->
+    <ng-container *ngIf="!submitted">
+      <p class="login-sub">Request access to Hermes</p>
+
+      <form (ngSubmit)="submit()" #f="ngForm">
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" [(ngModel)]="name" name="name"
+            required placeholder="Jane Smith">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input id="email" type="email" [(ngModel)]="email" name="email"
+            required placeholder="jane@yourstore.com">
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company / Store Name</label>
+          <input id="company" type="text" [(ngModel)]="company" name="company"
+            required placeholder="Schnucks Chesterfield">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" [(ngModel)]="password" name="password"
+            required placeholder="Min. 8 characters">
+        </div>
+
+        <div class="form-group">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" type="password" [(ngModel)]="confirm" name="confirm"
+            required placeholder="Re-enter password">
+        </div>
+
+        <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+        <button type="submit" class="btn btn-primary btn-full"
+          [disabled]="!name || !email || !company || !password || !confirm">
+          Request Access
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        <a routerLink="/login" class="back-link">Already have an account? Sign in</a>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

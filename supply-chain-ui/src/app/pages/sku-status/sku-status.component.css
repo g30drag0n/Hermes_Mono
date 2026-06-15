@@ -1,0 +1,26 @@
+.commodity-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.commodity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  padding: 4px 10px 4px 12px;
+}
+
+.commodity-name {
+  font-size: 11px;
+  color: var(--black);
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}
+
+.commodity-count {
+  font-size: 10px;
+}
