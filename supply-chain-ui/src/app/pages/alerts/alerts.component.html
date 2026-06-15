@@ -1,0 +1,133 @@
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">Alerts</h2>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+    <button class="btn btn-sm btn-secondary" style="margin-left:auto" (click)="load()">Refresh</button>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total alerts</div>
+      <div class="stat-value">{{ alerts.length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Unreviewed</div>
+      <div class="stat-value amber">{{ newCount }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Marked useful</div>
+      <div class="stat-value teal">{{ usefulCount }}</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <div class="form-group">
+      <label>Filter by commodity</label>
+      <select [(ngModel)]="filterCommodity" (change)="applyFilter()">
+        <option value="">All commodities</option>
+        <option *ngFor="let c of commodities" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-msg" style="margin-bottom:16px">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="empty-state">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="!loading && !error && filtered.length === 0" class="empty-state">
+    <div class="empty-icon">&#9651;</div>
+    <p class="empty-text">No alerts yet for this store.</p>
+  </div>
+
+  <!-- Alert table -->
+  <div *ngIf="!loading && filtered.length > 0" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px"></th>
+          <th>Headline</th>
+          <th>SKU</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let alert of filtered">
+          <!-- Main row -->
+          <tr class="clickable" (click)="toggle(alert.id)"
+              [class.row-expanded]="expandedId === alert.id">
+            <td class="expand-cell">
+              {{ expandedId === alert.id ? '▾' : '▸' }}
+            </td>
+            <td>
+              <span class="alert-headline">{{ alert.headline }}</span>
+            </td>
+            <td><span class="mono">{{ alert.skuId || '—' }}</span></td>
+            <td class="nowrap">{{ formatDate(alert.sentAt) }}</td>
+            <td>
+              <span *ngIf="alert.useful === true"  class="badge badge-high">Useful</span>
+              <span *ngIf="alert.useful === false" class="badge badge-reviewed">Not useful</span>
+              <span *ngIf="alert.useful == null"   class="badge badge-new">New</span>
+            </td>
+          </tr>
+
+          <!-- Expanded detail row -->
+          <tr *ngIf="expandedId === alert.id" class="detail-row">
+            <td colspan="5" style="padding:0 14px 16px 48px">
+
+              <!-- Suggestions -->
+              <div *ngIf="parseSuggestions(alert.suggestions).length > 0" class="alert-detail">
+                <div class="detail-label">Recommendations</div>
+                <ol class="suggestion-list">
+                  <li *ngFor="let s of parseSuggestions(alert.suggestions)">{{ s }}</li>
+                </ol>
+              </div>
+
+              <!-- Feedback -->
+              <div class="feedback-row">
+                <span class="feedback-label">Was this alert useful?</span>
+
+                <!-- Not yet rated -->
+                <ng-container *ngIf="!feedbackState[alert.id] && alert.useful == null">
+                  <button class="btn btn-sm btn-primary"   (click)="markUseful(alert, true)">&#10003; Yes</button>
+                  <button class="btn btn-sm btn-secondary" (click)="markUseful(alert, false)">&#10005; No</button>
+                </ng-container>
+
+                <!-- Action capture -->
+                <ng-container *ngIf="feedbackState[alert.id] === 'action'">
+                  <select [(ngModel)]="selectedAction[alert.id]" style="width:220px;padding:5px 8px">
+                    <option value="">Select action taken…</option>
+                    <option *ngFor="let a of actions" [value]="a">{{ a }}</option>
+                  </select>
+                  <input *ngIf="selectedAction[alert.id] === 'Other'"
+                    type="text"
+                    [(ngModel)]="freeText[alert.id]"
+                    placeholder="Describe action (200 chars)"
+                    maxlength="200"
+                    style="width:240px;padding:5px 8px">
+                  <button class="btn btn-sm btn-primary"
+                    [disabled]="!selectedAction[alert.id]"
+                    (click)="submitAction(alert)">Save</button>
+                </ng-container>
+
+                <!-- Done -->
+                <span *ngIf="feedbackState[alert.id] === 'done' || alert.useful != null"
+                  class="badge" [class.badge-high]="alert.useful" [class.badge-reviewed]="!alert.useful">
+                  {{ alert.useful ? 'Marked useful' : 'Marked not useful' }}
+                </span>
+              </div>
+
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

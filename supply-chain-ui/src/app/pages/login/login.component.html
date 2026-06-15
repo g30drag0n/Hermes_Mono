@@ -1,0 +1,75 @@
+<div class="login-wrap">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <div class="login-mark">H</div>
+      <div class="login-brand-text">
+        <span class="login-product">HERMES</span>
+        <span class="login-company">Odyssean Labs</span>
+      </div>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <p class="login-sub">Supply Chain Intelligence Platform</p>
+
+    <form (ngSubmit)="submit()" #f="ngForm">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          required
+          autocomplete="username"
+          placeholder="admin">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          autocomplete="current-password"
+          placeholder="••••••••">
+      </div>
+
+      <div class="form-group">
+        <label for="storeId">Store ID <span class="optional">optional — set active store</span></label>
+        <input
+          id="storeId"
+          type="text"
+          [(ngModel)]="storeId"
+          name="storeId"
+          placeholder="e.g. store-001"
+          autocomplete="off">
+      </div>
+
+      <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-full"
+        [disabled]="loading || !username || !password">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? 'Authenticating…' : 'Sign in' }}
+      </button>
+
+      <button type="button" class="btn btn-secondary btn-full dev-bypass" (click)="devSignIn()">
+        ⚡ Preview as Admin (no backend)
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/signup" class="back-link">Don't have an account? Sign up</a>
+      <span class="sep">·</span>
+      <a routerLink="/" class="back-link">← Home</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+# Node
+supply-chain-ui/node_modules/
+supply-chain-ui/dist/
+
+# Maven
+alert-pipeline-service/target/
+onboarding-service/target/
+
+# Java
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+*.env.local
+application-local.yml
+
+# Python
+__pycache__/
+*.pyc
+generate_stories.py

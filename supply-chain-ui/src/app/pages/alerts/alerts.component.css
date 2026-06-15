@@ -1,0 +1,29 @@
+.alert-headline {
+  font-weight: 600;
+  color: var(--black);
+  font-size: 12px;
+}
+
+.nowrap { white-space: nowrap; }
+
+.expand-cell {
+  color: var(--grey-400);
+  font-size: 11px;
+  text-align: center;
+  font-family: var(--mono);
+}
+
+.row-expanded td { background: var(--grey-50); }
+.detail-row   td { background: var(--grey-50); }
+
+.suggestion-list {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.suggestion-list li {
+  font-size: 12px;
+  color: var(--text);
+  padding: 3px 0;
+  line-height: 1.6;
+}

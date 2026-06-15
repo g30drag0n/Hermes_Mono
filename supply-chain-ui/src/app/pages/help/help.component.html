@@ -1,0 +1,244 @@
+<div class="help-layout">
+
+  <!-- ── Sidebar TOC ── -->
+  <aside class="help-toc">
+    <div class="toc-header">Contents</div>
+    <nav>
+      <button
+        *ngFor="let s of sections"
+        class="toc-item"
+        [class.active]="activeSection === s.id"
+        (click)="scrollTo(s.id)">
+        {{ s.label }}
+      </button>
+    </nav>
+    <div class="toc-footer">
+      <a routerLink="/alerts" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+        Go to Alerts →
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── Main content ── -->
+  <main class="help-content">
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="help-section">
+      <div class="section-eyebrow">Introduction</div>
+      <h2 class="section-title">What is Hermes?</h2>
+      <p class="section-body">
+        Hermes monitors produce commodity disruptions — droughts, frosts, port delays,
+        and other supply events — and automatically alerts your team when the products
+        you carry are at risk. Think of it as an early warning system that sits between
+        commodity markets and your store's purchasing decisions.
+      </p>
+      <p class="section-body">
+        Instead of hearing about a romaine shortage from your distributor after prices
+        have already moved, Hermes gives you a head start — with specific product impact
+        and recommended actions your team can take immediately.
+      </p>
+
+      <!-- Simple flow -->
+      <div class="pipeline">
+        <div class="pipeline-step">
+          <div class="step-label">News &amp; Weather</div>
+          <div class="step-sub">Monitored continuously</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <div class="step-label">Disruption detected</div>
+          <div class="step-sub">Commodity + region</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <div class="step-label">Your products matched</div>
+          <div class="step-sub">By SKU catalog</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step active">
+          <div class="step-label">Alert sent</div>
+          <div class="step-sub">Email &amp; Slack</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO TOUR -->
+    <section class="help-section">
+      <div class="section-eyebrow">Interactive Demo</div>
+      <h2 class="section-title">See how it works</h2>
+      <p class="section-body">A walkthrough of the full operator flow — from uploading your catalog to receiving and responding to an alert. Click to pause, use arrows to navigate.</p>
+      <app-demo-tour></app-demo-tour>
+    </section>
+
+    <!-- GETTING STARTED -->
+    <section id="onboarding" class="help-section">
+      <div class="section-eyebrow">Setup</div>
+      <h2 class="section-title">Getting Started</h2>
+      <p class="section-body">
+        Hermes needs to know what products your store carries before it can alert you.
+        Setup is a one-time process that takes about 15 minutes.
+      </p>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-name">Your store is registered</div>
+            <p>An Odyssean Labs admin sets up your store with your notification email
+            and Slack channel. You don't need to do this yourself. Your Store ID
+            will be provided to you — enter it in the top navigation bar to load your data.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-name">Upload your product catalog</div>
+            <p>Go to <strong>Upload</strong> and drop in your product list as a CSV file.
+            Hermes reads each product name and automatically identifies which commodity
+            it belongs to — romaine lettuce, tomatoes, avocados, etc. You review the
+            results before anything is saved.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-name">Start receiving alerts</div>
+            <p>Once your catalog is confirmed, Hermes begins monitoring immediately.
+            Alerts arrive by email and Slack as soon as a relevant disruption is detected.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section id="alerts" class="help-section">
+      <div class="section-eyebrow">Day to day</div>
+      <h2 class="section-title">Understanding Alerts</h2>
+      <p class="section-body">
+        Every alert tells you what happened, which of your products are affected,
+        and what your team can do about it.
+      </p>
+
+      <div class="alert-example">
+        <div class="alert-ex-header">Supply Chain Alert — Romaine Lettuce Frost in Salinas Valley</div>
+        <div class="alert-ex-body">
+          <div class="alert-ex-section">
+            <div class="alert-ex-label">Affected Products</div>
+            <div>— Dole Romaine Hearts 3ct</div>
+            <div>— Fresh Express Caesar Kit</div>
+          </div>
+          <div class="alert-ex-section">
+            <div class="alert-ex-label">Affected Store Items</div>
+            <div>— Store-made Caesar Salad Kit</div>
+          </div>
+          <div class="alert-ex-section">
+            <div class="alert-ex-label">Recommended Actions</div>
+            <div>1. Consider building buffer inventory on romaine products before prices rise.</div>
+            <div>2. You may want to contact alternative suppliers in Arizona or Mexico.</div>
+            <div>3. Consider temporarily substituting with iceberg lettuce in store-made items.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-body" style="margin-top:20px">
+        In the Alerts page, click any row to expand it and read the full details and recommendations.
+        Unreviewed alerts are marked <span class="badge badge-new">NEW</span>. Use the
+        commodity filter at the top to focus on a specific product category.
+      </p>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="help-section">
+      <div class="section-eyebrow">Important</div>
+      <h2 class="section-title">The Feedback Loop</h2>
+      <p class="section-body">
+        After reading an alert, take 10 seconds to tell Hermes whether it was useful
+        and what action your team took. This is the single most valuable thing you
+        can do as a user.
+      </p>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-name">Was the alert useful?</div>
+            <p>Click <strong>Yes</strong> or <strong>No</strong> inside the expanded alert.
+            This takes one click.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-name">What did you do?</div>
+            <p>If useful, select the action your team took — ordered extra stock,
+            found an alternative supplier, adjusted order quantities, or notified
+            the buying team.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">Why this matters</div>
+        Every response you record teaches Hermes what good looks like for your store.
+        Over time, the recommendations become more specific to your buying patterns,
+        your supplier relationships, and the disruption types that actually affect you.
+        The more feedback you provide, the smarter the system gets.
+      </div>
+    </section>
+
+    <!-- SKU STATUS -->
+    <section id="sku-status" class="help-section">
+      <div class="section-eyebrow">Reference</div>
+      <h2 class="section-title">SKU Status Page</h2>
+      <p class="section-body">
+        The SKU Status page shows every product currently loaded in Hermes for your store.
+        Use it to verify your catalog looks correct and that products are being monitored.
+      </p>
+      <p class="section-body">
+        A product tagged with a commodity label (e.g.
+        <span class="badge badge-teal">romaine lettuce</span>) is actively monitored.
+        A product showing <span class="badge badge-low">unmatched</span> was not
+        recognized — it won't trigger any alerts until it's reassigned. Contact your
+        admin or re-upload your catalog to fix unmatched products.
+      </p>
+      <p class="section-body">
+        The commodity breakdown at the top shows at a glance how many products
+        you have mapped per category.
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="help-section">
+      <div class="section-eyebrow">Reference</div>
+      <h2 class="section-title">FAQ</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">How do I set my active store?</div>
+          <div class="faq-a">Type your Store ID into the field in the top navigation bar and press Enter. All pages will load data for that store. Your Store ID is provided by your Odyssean Labs admin.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Some of my products show as "unmatched" — is that a problem?</div>
+          <div class="faq-a">Yes — unmatched products won't trigger alerts. Go to Upload, re-upload your product list, and manually assign the correct commodity from the dropdown on the review screen. Adding brand and category information to your CSV significantly improves accuracy.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How quickly do alerts arrive after a disruption?</div>
+          <div class="faq-a">Typically within minutes. Hermes monitors feeds continuously and fires alerts as soon as a commodity disruption is confirmed against your product catalog.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can alerts go to Slack instead of just email?</div>
+          <div class="faq-a">Yes — if a Slack channel was configured for your store during setup, alerts are sent to both email and Slack simultaneously.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I add new products after the initial upload?</div>
+          <div class="faq-a">Yes. Go to Upload at any time and add new products. Your existing mappings won't be affected — only new rows are processed.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Who do I contact if something looks wrong?</div>
+          <div class="faq-a">Reach out to your Odyssean Labs contact. Include the Store ID, the alert or product in question, and a brief description of the issue.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

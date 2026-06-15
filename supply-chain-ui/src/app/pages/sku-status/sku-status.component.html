@@ -1,0 +1,104 @@
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">SKU Status</h2>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+    <button class="btn btn-sm btn-secondary" style="margin-left:auto" (click)="load()">Refresh</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total SKUs</div>
+      <div class="stat-value">{{ skus.length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Matched</div>
+      <div class="stat-value teal">{{ matchedCount }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Unmatched</div>
+      <div class="stat-value amber">{{ unmatchedCount }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Commodities</div>
+      <div class="stat-value">{{ commodities.length }}</div>
+    </div>
+  </div>
+
+  <!-- Commodity breakdown -->
+  <div *ngIf="skus.length > 0" class="card section-gap">
+    <div class="card-header">
+      <span class="card-title">Commodity breakdown</span>
+    </div>
+    <div class="card-body commodity-grid">
+      <div *ngFor="let entry of byCommodity | keyvalue" class="commodity-chip">
+        <span class="commodity-name">{{ entry.key }}</span>
+        <span class="commodity-count badge badge-teal">{{ entry.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <div class="form-group">
+      <label>Filter by commodity</label>
+      <select [(ngModel)]="filterCommodity" (change)="applyFilter()">
+        <option value="">All commodities</option>
+        <option *ngFor="let c of commodities" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Search SKU</label>
+      <input type="text" [(ngModel)]="filterText" (input)="applyFilter()" placeholder="Name or ID…">
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-msg" style="margin-bottom:16px">{{ error }}</div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="empty-state">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="!loading && !error && skus.length === 0" class="empty-state">
+    <div class="empty-icon">&#128230;</div>
+    <p class="empty-text">No SKUs uploaded yet. Go to <strong>Upload</strong> to add your catalog.</p>
+  </div>
+
+  <!-- SKU table -->
+  <div *ngIf="!loading && filtered.length > 0" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU ID</th>
+          <th>SKU Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Supplier</th>
+          <th>UOM</th>
+          <th>Commodity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of filtered">
+          <td><span class="mono">{{ s.skuId }}</span></td>
+          <td>{{ s.skuName }}</td>
+          <td>{{ s.brand || '—' }}</td>
+          <td>{{ s.category || '—' }}</td>
+          <td>{{ s.supplier || '—' }}</td>
+          <td>{{ s.uom || '—' }}</td>
+          <td>
+            <span *ngIf="s.commodity"  class="badge badge-teal">{{ s.commodity }}</span>
+            <span *ngIf="!s.commodity" class="badge badge-low">unmatched</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && filtered.length === 0 && skus.length > 0" class="empty-state">
+    <p class="empty-text">No SKUs match the current filter.</p>
+  </div>
+</div>

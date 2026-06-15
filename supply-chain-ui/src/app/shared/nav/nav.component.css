@@ -1,0 +1,154 @@
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--white);
+  border-bottom: 2px solid var(--black);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 32px;
+  z-index: 100;
+}
+
+/* ── Brand ── */
+.topnav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-product {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--black);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brand-company {
+  font-size: 9px;
+  color: var(--grey-500);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.beta-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--white);
+  background: var(--black);
+  border: 1.5px solid var(--white);
+  padding: 2px 6px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* ── Nav links ── */
+.topnav-links {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  height: 100%;
+  align-items: stretch;
+}
+
+.topnav-links a {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: var(--grey-500);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.topnav-links a:hover  { color: var(--black); }
+.topnav-links a.active { color: var(--black); border-bottom-color: var(--black); }
+
+/* ── Right controls ── */
+.topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.store-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-selector label {
+  color: var(--grey-400);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.store-selector input {
+  width: 120px;
+  padding: 5px 8px;
+  border: 1.5px solid var(--grey-300);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--black);
+  background: var(--white);
+}
+
+.store-selector input::placeholder { color: var(--grey-400); }
+.store-selector input:focus {
+  border-color: var(--black);
+  box-shadow: none;
+  outline: none;
+}
+
+.user-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--grey-500);
+  font-family: var(--mono);
+}
+
+.nav-signout {
+  border-color: var(--grey-300);
+  color: var(--grey-700);
+}
+
+.nav-signout:hover { border-color: var(--black); color: var(--black); }

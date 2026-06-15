@@ -1,0 +1,181 @@
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">Upload</h2>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab==='skus'"    (click)="activeTab='skus'">SKU Catalog</button>
+    <button class="tab" [class.active]="activeTab==='bundles'" (click)="activeTab='bundles'">Product Bundles</button>
+  </div>
+
+  <!-- ═══ SKU CATALOG TAB ═══════════════════════════════════ -->
+  <div *ngIf="activeTab==='skus'">
+
+    <!-- IDLE / ERROR: show upload zone -->
+    <ng-container *ngIf="skuPhase==='idle' || skuPhase==='error'">
+      <div class="card section-gap">
+        <div class="card-header">
+          <span class="card-title">SKU Catalog CSV</span>
+        </div>
+        <div class="card-body">
+          <p class="hint">
+            Expected columns:
+            <code>sku_id, sku_name, brand, supplier, uom, category</code>
+          </p>
+
+          <label class="upload-zone" for="skuFileInput">
+            <div class="upload-icon">&#128196;</div>
+            <div>{{ skuFile ? skuFile.name : 'Click to select CSV file' }}</div>
+            <div class="upload-hint">CSV only · max 10 MB</div>
+            <input id="skuFileInput" type="file" accept=".csv" (change)="onSkuFile($event)">
+          </label>
+
+          <div *ngIf="skuError" class="error-msg" style="margin-top:10px">{{ skuError }}</div>
+
+          <div style="margin-top:16px">
+            <button class="btn btn-primary" [disabled]="!skuFile" (click)="uploadSkus()">
+              Infer commodity mappings
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- UPLOADING spinner -->
+    <div *ngIf="skuPhase==='uploading'" class="empty-state">
+      <div class="spinner"></div>
+      <p style="margin-top:12px">Running commodity inference…</p>
+    </div>
+
+    <!-- REVIEW: mapping table -->
+    <ng-container *ngIf="skuPhase==='review' && confirmation">
+      <div class="review-summary">
+        <span>{{ confirmation.totalRows }} SKUs processed</span>
+        <span class="sep">·</span>
+        <span class="matched">{{ confirmation.matchedRows }} matched</span>
+        <span class="sep">·</span>
+        <span class="unmatched">{{ confirmation.unmatched.length }} unmatched</span>
+      </div>
+
+      <div class="table-wrap section-gap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU ID</th>
+              <th>SKU Name</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Inferred Commodity</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of sortedMappings">
+              <td><span class="mono">{{ m.skuId }}</span></td>
+              <td>{{ m.skuName }}</td>
+              <td>{{ m.brand || '—' }}</td>
+              <td>{{ m.category || '—' }}</td>
+              <td>
+                <select [(ngModel)]="m.inferredCommodity" style="padding:4px 8px;width:180px">
+                  <option [ngValue]="null">— unmatched —</option>
+                  <option *ngFor="let c of commodities" [value]="c">{{ c }}</option>
+                </select>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="badgeClass(m.confidence)">{{ m.confidence }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Unmatched -->
+      <div *ngIf="confirmation.unmatched.length > 0" class="unmatched-section">
+        <div class="card-title" style="margin-bottom:8px">Unmatched SKUs</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>SKU ID</th><th>SKU Name</th><th>Brand</th><th>Category</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of confirmation.unmatched">
+                <td class="mono">{{ u.skuId }}</td>
+                <td>{{ u.skuName }}</td>
+                <td>{{ u.brand || '—' }}</td>
+                <td>{{ u.category || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" (click)="resetSku()">&#8592; Re-upload</button>
+        <button class="btn btn-primary" (click)="confirmSkus()">Confirm and save mappings</button>
+      </div>
+    </ng-container>
+
+    <!-- CONFIRMING -->
+    <div *ngIf="skuPhase==='confirming'" class="empty-state">
+      <div class="spinner"></div>
+      <p style="margin-top:12px">Saving mappings…</p>
+    </div>
+
+    <!-- DONE -->
+    <div *ngIf="skuPhase==='done'" class="success-banner">
+      <strong>&#10003; Saved {{ confirmResult?.saved }} SKU mappings</strong> for store
+      <code>{{ confirmResult?.storeId }}</code>.
+      <button class="btn btn-sm btn-secondary" style="margin-left:12px" (click)="resetSku()">Upload another</button>
+    </div>
+
+  </div><!-- end SKU tab -->
+
+  <!-- ═══ PRODUCT BUNDLES TAB ══════════════════════════════ -->
+  <div *ngIf="activeTab==='bundles'">
+
+    <ng-container *ngIf="bundlePhase==='idle' || bundlePhase==='error'">
+      <div class="card section-gap">
+        <div class="card-header">
+          <span class="card-title">Product Bundle CSV</span>
+        </div>
+        <div class="card-body">
+          <p class="hint">
+            Expected columns:
+            <code>bundle_id, bundle_name, sku_ids</code>
+            &nbsp;—&nbsp; <code>sku_ids</code> semicolon-separated, e.g.
+            <code>12345;67890</code>
+          </p>
+
+          <label class="upload-zone" for="bundleFileInput">
+            <div class="upload-icon">&#128196;</div>
+            <div>{{ bundleFile ? bundleFile.name : 'Click to select CSV file' }}</div>
+            <div class="upload-hint">CSV only · max 10 MB</div>
+            <input id="bundleFileInput" type="file" accept=".csv" (change)="onBundleFile($event)">
+          </label>
+
+          <div *ngIf="bundleError" class="error-msg" style="margin-top:10px">{{ bundleError }}</div>
+
+          <div style="margin-top:16px">
+            <button class="btn btn-primary" [disabled]="!bundleFile" (click)="uploadBundles()">
+              Upload product bundles
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div *ngIf="bundlePhase==='uploading'" class="empty-state">
+      <div class="spinner"></div>
+      <p style="margin-top:12px">Uploading bundles…</p>
+    </div>
+
+    <div *ngIf="bundlePhase==='done'" class="success-banner">
+      <strong>&#10003; Saved {{ bundleResult?.saved }} product bundles</strong> for store
+      <code>{{ bundleResult?.storeId }}</code>.
+      <button class="btn btn-sm btn-secondary" style="margin-left:12px" (click)="resetBundle()">Upload another</button>
+    </div>
+
+  </div><!-- end bundles tab -->
+</div>
