@@ -46,10 +46,16 @@ com.supplychain.enrichment/
 - Topic-aware prompt (`topicLabel()` maps topic name to natural language context)
 
 ### Enrichment Service
-- `@PostConstruct` loads commodity list from Postgres once at startup
-- Commodity list injected into LLM prompt via `LlmClient.extract(article, topic, commodities)`
-- Null check on `commodity` AND `disruptionType` before publishing
+- `CommodityCache` loads canonical commodity list from `commodity_keyword` table via `@PostConstruct`
+- Commodity list passed to `LlmClient.extract(article, topic, commodities)` on every call
+- Null check on `commodity` AND `disruptionType` before publishing — incomplete extractions are skipped
 - Log and skip on both incomplete extractions and exceptions
+
+### Commodity Cache
+- `CommodityCache` component loads `DISTINCT commodity` from `commodity_keyword` at startup
+- Injected into `EnrichmentService`; passed to `LlmClient` on each extraction
+- If table is empty at startup, a warning is logged and the LLM runs unconstrained
+- Restart required to pick up table changes (no live reload)
 
 ### OpenAI Prompt
 
@@ -118,7 +124,8 @@ az webapp config set \
 
 ## What To Build Next
 
-**IngredientMatcherService** — consumes `enriched.events`, joins commodity to restaurant
-ingredients via `ingredient_upload` table, produces matched ingredient list for alert builder.
+**SkuMatcherService** (implemented in `alert-pipeline-service`) — consumes `enriched.events`,
+joins commodity to store SKUs via `sku_upload` table, groups matches by store, and
+passes to `AlertBuilderService` → `LlmDecisionService` → `NotificationService`.
 
-See `/docs/next-steps.md` for full implementation plan.
+See `/docs/next-steps.md` and `/docs/architecture.md` for the full pipeline.
