@@ -24,7 +24,7 @@ import { AuthService } from './services/auth.service';
 })
 export class AppComponent {
 
-  private readonly publicRoutes = ['/', '/login', '/signup'];
+  private readonly publicRoutes = ['/', '/login', '/signup', '/demo'];
 
   constructor(public auth: AuthService, private router: Router) {}
 

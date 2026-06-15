@@ -91,6 +91,13 @@
 }
 
 /* ── CTA ── */
+.landing-cta-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 .btn-landing {
   display: inline-flex;
   align-items: center;
@@ -111,6 +118,28 @@
 
 .btn-landing:hover {
   background: transparent;
+  color: var(--white);
+}
+
+.btn-landing-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,.35);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-landing-ghost:hover {
+  border-color: var(--white);
   color: var(--white);
 }
 
