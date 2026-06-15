@@ -1,6 +1,7 @@
 # Node
 supply-chain-ui/node_modules/
 supply-chain-ui/dist/
+supply-chain-ui/.angular/
 
 # Maven
 alert-pipeline-service/target/
