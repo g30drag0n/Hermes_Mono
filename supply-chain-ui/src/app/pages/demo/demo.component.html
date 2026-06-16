@@ -9,12 +9,54 @@
       </div>
     </div>
     <div class="demo-header-right">
-      <a routerLink="/login" class="btn btn-primary btn-sm">Sign in →</a>
+      <a *ngIf="showSignIn" routerLink="/login" class="btn btn-primary btn-sm">Sign in →</a>
       <a routerLink="/" class="btn btn-secondary btn-sm">← Back</a>
     </div>
   </div>
 
   <div class="demo-content">
+
+    <!-- What is Hermes? -->
+    <div class="demo-overview">
+      <div class="overview-eyebrow">Introduction</div>
+      <h2 class="overview-title">What is Hermes?</h2>
+      <p class="overview-body">
+        Hermes monitors produce commodity disruptions — droughts, frosts, port delays,
+        and other supply events — and automatically alerts your team when the products
+        you carry are at risk. Think of it as an early warning system that sits between
+        commodity markets and your store's purchasing decisions.
+      </p>
+      <p class="overview-body">
+        Instead of hearing about a romaine shortage from your distributor after prices
+        have already moved, Hermes gives you a head start — with specific product impact
+        and recommended actions your team can take immediately.
+      </p>
+
+      <div class="overview-pipeline">
+        <div class="pipeline-step">
+          <div class="step-label">News &amp; Weather</div>
+          <div class="step-sub">Monitored continuously</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <div class="step-label">Disruption detected</div>
+          <div class="step-sub">Commodity + region</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">
+          <div class="step-label">Your products matched</div>
+          <div class="step-sub">By SKU catalog</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step active">
+          <div class="step-label">Alert sent</div>
+          <div class="step-sub">Email &amp; Slack</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-divider"></div>
+
     <div class="demo-intro">
       <h1 class="demo-title">Interactive Demo</h1>
       <p class="demo-sub">
@@ -24,6 +66,10 @@
       </p>
     </div>
     <app-demo-tour></app-demo-tour>
+
+    <div class="demo-cta">
+      <button class="btn-meet-hermes" (click)="meetHermes()">Meet Hermes →</button>
+    </div>
   </div>
 
   <div class="demo-footer">

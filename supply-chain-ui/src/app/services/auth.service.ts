@@ -32,7 +32,7 @@ export class AuthService {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.STORE_KEY);
     localStorage.removeItem(this.USER_KEY);
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 
   getToken():   string | null { return localStorage.getItem(this.TOKEN_KEY); }

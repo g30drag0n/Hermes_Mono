@@ -22,8 +22,9 @@
     </p>
 
     <div class="landing-cta-row">
-      <a routerLink="/login" class="btn btn-landing">Sign in →</a>
-      <a routerLink="/demo"  class="btn btn-landing-ghost">Demo</a>
+      <a *ngIf="showSignIn" routerLink="/login" class="btn btn-landing">Sign in →</a>
+      <button class="btn btn-landing" (click)="openQuote()">Request a Quote</button>
+      <a routerLink="/demo" class="btn btn-landing-ghost">Demo</a>
     </div>
 
   </div>
@@ -32,4 +33,67 @@
     &copy; 2026 Odyssean Labs, LLC. &nbsp;·&nbsp; Hermes&trade;
   </div>
 
+</div>
+
+<!-- ── Request a Quote Modal ── -->
+<div class="modal-overlay" *ngIf="showQuote" (click)="closeQuote()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <ng-container *ngIf="!submitted">
+      <div class="modal-header">
+        <div class="modal-title">Request a Quote</div>
+        <button class="modal-close" (click)="closeQuote()">✕</button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="submitQuote()" #qf="ngForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" [(ngModel)]="quote.firstName" name="firstName" required placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" [(ngModel)]="quote.lastName" name="lastName" required placeholder="Smith">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="quote.email" name="email" required placeholder="jane@company.com">
+        </div>
+
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" [(ngModel)]="quote.company" name="company" required placeholder="Acme Grocery Co.">
+        </div>
+
+        <div class="form-group">
+          <label>Number of Stores</label>
+          <input type="number" [(ngModel)]="quote.stores" name="stores" min="1" placeholder="e.g. 12">
+        </div>
+
+        <div class="form-group">
+          <label>Message</label>
+          <textarea [(ngModel)]="quote.message" name="message" rows="4" placeholder="Tell us about your supply chain needs…"></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-modal-submit"
+          [disabled]="!quote.firstName || !quote.lastName || !quote.email || !quote.company">
+          Submit Request
+        </button>
+      </form>
+    </ng-container>
+
+    <ng-container *ngIf="submitted">
+      <div class="modal-confirm">
+        <div class="modal-confirm-mark">✓</div>
+        <div class="modal-confirm-title">Request Received</div>
+        <p class="modal-confirm-sub">Thanks, {{ quote.firstName }}. We'll be in touch shortly.</p>
+        <button class="btn btn-modal-submit" (click)="closeQuote()">Close</button>
+      </div>
+    </ng-container>
+
+  </div>
 </div>

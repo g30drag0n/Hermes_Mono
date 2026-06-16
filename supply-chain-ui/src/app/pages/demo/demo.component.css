@@ -103,6 +103,119 @@
   width: 100%;
 }
 
+/* ── What is Hermes? ── */
+.demo-overview {
+  max-width: 720px;
+  margin: 0 auto 0;
+  padding: 40px 0 0;
+}
+
+.overview-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--grey-500);
+  margin-bottom: 6px;
+}
+
+.overview-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255,255,255,.2);
+}
+
+.overview-body {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--grey-400);
+  margin-bottom: 16px;
+}
+
+.overview-pipeline {
+  display: flex;
+  align-items: center;
+  margin: 28px 0 0;
+  border: 1.5px solid rgba(255,255,255,.3);
+  overflow: hidden;
+}
+
+.overview-pipeline .pipeline-step {
+  flex: 1;
+  padding: 14px 12px;
+  background: rgba(255,255,255,.07);
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.overview-pipeline .pipeline-step:last-child { border-right: none; }
+
+.overview-pipeline .pipeline-step.active {
+  background: var(--white);
+}
+
+.overview-pipeline .pipeline-step.active .step-label,
+.overview-pipeline .pipeline-step.active .step-sub {
+  color: var(--black);
+}
+
+.overview-pipeline .step-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.3px;
+}
+
+.overview-pipeline .step-sub {
+  font-size: 10px;
+  color: var(--grey-400);
+  margin-top: 3px;
+}
+
+.overview-pipeline .pipeline-arrow {
+  font-size: 14px;
+  color: var(--grey-400);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.demo-divider {
+  border: none;
+  border-top: 1.5px solid rgba(255,255,255,.1);
+  margin: 48px 0 0;
+}
+
+/* ── Meet Hermes CTA ── */
+.demo-cta {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.btn-meet-hermes {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 48px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--white);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-meet-hermes:hover {
+  background: transparent;
+  color: var(--white);
+}
+
 /* ── Footer ── */
 .demo-footer {
   text-align: center;
