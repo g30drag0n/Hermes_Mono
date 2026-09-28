@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "RESEND_API_KEY": "re_REPLACE_WITH_YOUR_KEY",
+    "NOTIFY_EMAIL": "hello@wandrellabs.com",
+    "FROM_EMAIL": "Astrolabe <no-reply@wandrellabs.com>"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}

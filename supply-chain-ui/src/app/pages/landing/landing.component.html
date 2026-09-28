@@ -80,9 +80,11 @@
         <button
           type="submit"
           class="btn btn-modal-submit"
-          [disabled]="!quote.firstName || !quote.lastName || !quote.email || !quote.company">
-          Submit Request
+          [disabled]="submitting || !quote.firstName || !quote.lastName || !quote.email || !quote.company">
+          {{ submitting ? 'Sending…' : 'Submit Request' }}
         </button>
+
+        <p class="modal-error" *ngIf="submitError">{{ submitError }}</p>
       </form>
     </ng-container>
 
