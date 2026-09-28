@@ -5,9 +5,9 @@ import { Component } from '@angular/core';
   standalone: true,
   template: `
     <footer class="site-footer">
-      <span>&copy; 2026 Odyssean Labs. All rights reserved.</span>
+      <span>&copy; 2026 Wandrel Labs. All rights reserved.</span>
       <span class="sep">·</span>
-      <span>Hermes&trade; is a trademark of Odyssean Labs.</span>
+      <span>Astrolabe&trade; is a trademark of Wandrel Labs.</span>
       <span class="sep">·</span>
       <span>Supply chain data is provided for informational purposes only and does not constitute financial or procurement advice.</span>
     </footer>

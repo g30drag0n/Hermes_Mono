@@ -2,10 +2,10 @@
   <div class="login-card">
 
     <div class="login-brand">
-      <div class="login-mark">H</div>
+      <img src="assets/wandrel-logo.svg" class="login-mark" alt="Wandrel Labs">
       <div class="login-brand-text">
-        <span class="login-product">HERMES</span>
-        <span class="login-company">Odyssean Labs</span>
+        <span class="login-product">ASTROLABE</span>
+        <span class="login-company">Wandrel Labs</span>
       </div>
     </div>
 
@@ -16,7 +16,7 @@
       <div class="success-icon">&#10003;</div>
       <h2 class="success-title">Request received</h2>
       <p class="success-body">
-        Your account request has been submitted. An Odyssean Labs admin will
+        Your account request has been submitted. An Wandrel Labs admin will
         review your request and reach out to <strong>{{ email }}</strong> within one business day.
       </p>
       <a routerLink="/login" class="btn btn-primary btn-full" style="margin-top:24px;justify-content:center">
@@ -26,7 +26,7 @@
 
     <!-- Form -->
     <ng-container *ngIf="!submitted">
-      <p class="login-sub">Request access to Hermes</p>
+      <p class="login-sub">Request access to Astrolabe</p>
 
       <form (ngSubmit)="submit()" #f="ngForm">
 

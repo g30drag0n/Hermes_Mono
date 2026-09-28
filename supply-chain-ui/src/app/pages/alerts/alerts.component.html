@@ -1,7 +1,7 @@
 <div class="page">
   <div class="page-header">
     <h2 class="page-title">Alerts</h2>
-    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No facility selected' }}</span>
     <button class="btn btn-sm btn-secondary" style="margin-left:auto" (click)="load()">Refresh</button>
   </div>
 
@@ -18,6 +18,15 @@
     <div class="stat-card">
       <div class="stat-label">Marked useful</div>
       <div class="stat-value teal">{{ usefulCount }}</div>
+    </div>
+    <div class="stat-card stat-card-live">
+      <div class="stat-label">Monitoring</div>
+      <div class="live-pulse-wrap">
+        <div class="live-pulse-ring"></div>
+        <div class="live-pulse-ring live-pulse-delay"></div>
+        <div class="live-pulse-dot"></div>
+      </div>
+      <div class="live-active-label">Active</div>
     </div>
   </div>
 
@@ -43,7 +52,7 @@
   <!-- Empty -->
   <div *ngIf="!loading && !error && filtered.length === 0" class="empty-state">
     <div class="empty-icon">&#9651;</div>
-    <p class="empty-text">No alerts yet for this store.</p>
+    <p class="empty-text">No alerts yet for this facility.</p>
   </div>
 
   <!-- Alert table -->

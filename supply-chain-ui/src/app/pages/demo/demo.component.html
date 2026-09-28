@@ -2,10 +2,10 @@
 
   <div class="demo-header">
     <div class="demo-brand">
-      <div class="demo-mark">H</div>
+      <img src="assets/wandrel-logo.svg" class="demo-mark" alt="Wandrel Labs">
       <div class="demo-wordmark">
-        <span class="demo-product">HERMES</span>
-        <span class="demo-company">Odyssean Labs</span>
+        <span class="demo-product">ASTROLABE</span>
+        <span class="demo-company">Wandrel Labs</span>
       </div>
     </div>
     <div class="demo-header-right">
@@ -16,21 +16,30 @@
 
   <div class="demo-content">
 
-    <!-- What is Hermes? -->
+    <!-- What is Astrolabe? -->
     <div class="demo-overview">
       <div class="overview-eyebrow">Introduction</div>
-      <h2 class="overview-title">What is Hermes?</h2>
+      <h2 class="overview-title">What is Astrolabe?</h2>
       <p class="overview-body">
-        Hermes monitors produce commodity disruptions — droughts, frosts, port delays,
-        and other supply events — and automatically alerts your team when the products
-        you carry are at risk. Think of it as an early warning system that sits between
-        commodity markets and your store's purchasing decisions.
+        Astrolabe is an end-to-end supply chain intelligence platform for industrial
+        operators — three coordinated systems that track commodity markets, match
+        disruptions to your specific parts, and continuously sharpen with your
+        team's feedback.
       </p>
-      <p class="overview-body">
-        Instead of hearing about a romaine shortage from your distributor after prices
-        have already moved, Hermes gives you a head start — with specific product impact
-        and recommended actions your team can take immediately.
-      </p>
+      <div class="overview-products">
+        <div class="overview-product">
+          <span class="product-name chart">Chart</span>
+          <span class="product-desc">Maps your parts catalog to a live commodity knowledge graph — identifying which SKUs depend on steel, resin, copper, or any other input your operation sources.</span>
+        </div>
+        <div class="overview-product">
+          <span class="product-name beacon">Beacon</span>
+          <span class="product-desc">Monitors news feeds, weather events, and market signals around the clock. When a disruption touches a commodity you rely on, Beacon fires a precise, component-level alert with recommended actions.</span>
+        </div>
+        <div class="overview-product">
+          <span class="product-name polaris">Polaris</span>
+          <span class="product-desc">Closes the loop. Every rating your team submits trains the scoring model to surface what matters for your operation and suppress the noise over time.</span>
+        </div>
+      </div>
 
       <div class="overview-pipeline">
         <div class="pipeline-step">
@@ -44,7 +53,7 @@
         </div>
         <div class="pipeline-arrow">→</div>
         <div class="pipeline-step">
-          <div class="step-label">Your products matched</div>
+          <div class="step-label">Your parts matched</div>
           <div class="step-sub">By SKU catalog</div>
         </div>
         <div class="pipeline-arrow">→</div>
@@ -58,22 +67,26 @@
     <div class="demo-divider"></div>
 
     <div class="demo-intro">
-      <h1 class="demo-title">Interactive Demo</h1>
+      <h1 class="demo-title">Concept Demo</h1>
       <p class="demo-sub">
-        A walkthrough of the full operator flow — from uploading your product catalog
+        A walkthrough of the intended operator flow — from uploading your parts catalog
         to receiving and responding to a supply chain alert.
         Click to pause, use arrows or dots to navigate.
       </p>
+      <div class="demo-concept-note">
+        This animation illustrates the intended product experience. The platform is actively in development.
+      </div>
     </div>
     <app-demo-tour></app-demo-tour>
 
-    <div class="demo-cta">
-      <button class="btn-meet-hermes" (click)="meetHermes()">Meet Hermes →</button>
-    </div>
+    <!-- CTA hidden during early development — functionality preserved -->
+    <!-- <div class="demo-cta">
+      <button class="btn-meet-hermes" (click)="meetHermes()">Meet Astrolabe →</button>
+    </div> -->
   </div>
 
   <div class="demo-footer">
-    &copy; 2026 Odyssean Labs. &nbsp;·&nbsp; Hermes&trade;
+    &copy; 2026 Wandrel Labs. &nbsp;·&nbsp; Astrolabe&trade;
   </div>
 
 </div>

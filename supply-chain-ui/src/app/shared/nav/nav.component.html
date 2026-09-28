@@ -1,9 +1,9 @@
 <nav class="topnav">
-  <div class="topnav-brand">
-    <div class="brand-mark">H</div>
+  <div class="topnav-brand" (click)="goHome()" style="cursor:pointer;">
+    <img src="assets/wandrel-logo.svg" class="brand-mark" alt="Wandrel Labs">
     <div class="brand-text">
-      <span class="brand-product">HERMES</span>
-      <span class="brand-company">Odyssean Labs</span>
+      <span class="brand-product">ASTROLABE</span>
+      <span class="brand-company">Wandrel Labs</span>
     </div>
     <span class="beta-badge">BETA</span>
   </div>
@@ -17,13 +17,13 @@
 
   <div class="topnav-right">
     <div class="store-selector">
-      <label for="navStoreId">Store</label>
+      <label for="navStoreId">Facility</label>
       <input
         id="navStoreId"
         type="text"
         [(ngModel)]="storeId"
         (change)="onStoreChange()"
-        placeholder="store-id"
+        placeholder="facility-id"
         autocomplete="off">
     </div>
     <span class="user-chip">{{ auth.getUsername() }}</span>

@@ -14,7 +14,7 @@ export class HelpComponent {
   activeSection = 'overview';
 
   sections = [
-    { id: 'overview',   label: 'What is Hermes?' },
+    { id: 'overview',   label: 'What is Astrolabe?' },
     { id: 'onboarding', label: 'Getting Started' },
     { id: 'alerts',     label: 'Understanding Alerts' },
     { id: 'feedback',   label: 'Feedback Loop' },

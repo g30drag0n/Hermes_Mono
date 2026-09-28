@@ -1,7 +1,7 @@
 <div class="page">
   <div class="page-header">
     <h2 class="page-title">Upload</h2>
-    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No facility selected' }}</span>
   </div>
 
   <!-- Tabs -->
@@ -125,7 +125,7 @@
 
     <!-- DONE -->
     <div *ngIf="skuPhase==='done'" class="success-banner">
-      <strong>&#10003; Saved {{ confirmResult?.saved }} SKU mappings</strong> for store
+      <strong>&#10003; Saved {{ confirmResult?.saved }} SKU mappings</strong> for facility
       <code>{{ confirmResult?.storeId }}</code>.
       <button class="btn btn-sm btn-secondary" style="margin-left:12px" (click)="resetSku()">Upload another</button>
     </div>
@@ -172,7 +172,7 @@
     </div>
 
     <div *ngIf="bundlePhase==='done'" class="success-banner">
-      <strong>&#10003; Saved {{ bundleResult?.saved }} product bundles</strong> for store
+      <strong>&#10003; Saved {{ bundleResult?.saved }} product bundles</strong> for facility
       <code>{{ bundleResult?.storeId }}</code>.
       <button class="btn btn-sm btn-secondary" style="margin-left:12px" (click)="resetBundle()">Upload another</button>
     </div>

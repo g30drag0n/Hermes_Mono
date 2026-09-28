@@ -1,7 +1,7 @@
 <div class="page">
   <div class="page-header">
     <h2 class="page-title">SKU Status</h2>
-    <span class="page-subtitle">{{ auth.getStoreId() || 'No store selected' }}</span>
+    <span class="page-subtitle">{{ auth.getStoreId() || 'No facility selected' }}</span>
     <button class="btn btn-sm btn-secondary" style="margin-left:auto" (click)="load()">Refresh</button>
   </div>
 
@@ -79,6 +79,7 @@
           <th>Supplier</th>
           <th>UOM</th>
           <th>Commodity</th>
+          <th>Status</th>
         </tr>
       </thead>
       <tbody>
@@ -89,9 +90,11 @@
           <td>{{ s.category || '—' }}</td>
           <td>{{ s.supplier || '—' }}</td>
           <td>{{ s.uom || '—' }}</td>
+          <td>{{ s.commodity || '—' }}</td>
           <td>
-            <span *ngIf="s.commodity"  class="badge badge-teal">{{ s.commodity }}</span>
-            <span *ngIf="!s.commodity" class="badge badge-low">unmatched</span>
+            <span *ngIf="!s.commodity" class="badge badge-low">Unmatched</span>
+            <span *ngIf="s.commodity && activeAlertSkus.has(s.skuId)" class="badge badge-new">Active Alert</span>
+            <span *ngIf="s.commodity && !activeAlertSkus.has(s.skuId)" class="badge badge-teal">Monitored</span>
           </td>
         </tr>
       </tbody>

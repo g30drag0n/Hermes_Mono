@@ -18,7 +18,7 @@ export class DemoComponent {
 
   meetHermes() {
     localStorage.setItem('sc_token',    'dev-bypass-token');
-    localStorage.setItem('sc_username', 'brydaigh');
+    localStorage.setItem('sc_username', 'demo');
     localStorage.setItem('sc_store_id', 'store-001');
     this.router.navigate(['/alerts']);
   }

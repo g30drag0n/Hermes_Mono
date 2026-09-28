@@ -3,18 +3,18 @@
   <!-- ── Screen viewport ── -->
   <div class="tour-screen" (click)="togglePlay()">
 
-    <!-- FRAME 0: Upload SKU catalog -->
+    <!-- FRAME 0: Upload supply chain data -->
     <div class="frame" [class.active]="currentFrame === 0">
       <div class="mock-nav">
-        <div class="mock-brand"><span class="mock-mark">H</span> HERMES</div>
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
         <div class="mock-links">Alerts &nbsp;·&nbsp; <u>Upload</u> &nbsp;·&nbsp; SKU Status</div>
       </div>
       <div class="mock-body">
-        <div class="mock-page-title">UPLOAD <span class="mock-muted">/ SKU Catalog</span></div>
+        <div class="mock-page-title">UPLOAD <span class="mock-muted">/ Supply Chain Data</span></div>
         <div class="mock-upload-zone">
           <div class="mock-upload-icon">&#128196;</div>
-          <div class="mock-upload-text">store-products.csv</div>
-          <div class="mock-upload-hint">3,241 rows detected</div>
+          <div class="mock-upload-text">supply-chain-data.csv</div>
+          <div class="mock-upload-hint">3,241 rows detected — parts, suppliers &amp; inputs</div>
         </div>
         <button class="mock-btn">Infer commodity mappings →</button>
       </div>
@@ -23,7 +23,7 @@
     <!-- FRAME 1: AI mapping review -->
     <div class="frame" [class.active]="currentFrame === 1">
       <div class="mock-nav">
-        <div class="mock-brand"><span class="mock-mark">H</span> HERMES</div>
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
         <div class="mock-links">Alerts &nbsp;·&nbsp; <u>Upload</u> &nbsp;·&nbsp; SKU Status</div>
       </div>
       <div class="mock-body">
@@ -34,27 +34,27 @@
             <span>SKU ID</span><span>Product Name</span><span>Commodity</span><span>Confidence</span>
           </div>
           <div class="mock-row anim-row-1">
-            <span class="mock-mono">12345</span>
-            <span>Dole Romaine Hearts 3ct</span>
-            <span>romaine lettuce</span>
+            <span class="mock-mono">10010</span>
+            <span>Hot Rolled Steel Coil 48" Wide</span>
+            <span>steel</span>
             <span class="mock-badge high">HIGH</span>
           </div>
           <div class="mock-row anim-row-2">
-            <span class="mock-mono">67890</span>
-            <span>Fresh Express Caesar Kit</span>
-            <span>romaine lettuce</span>
+            <span class="mock-mono">10011</span>
+            <span>Cold Rolled Steel Sheet 4x8 Gr50</span>
+            <span>steel</span>
             <span class="mock-badge high">HIGH</span>
           </div>
           <div class="mock-row anim-row-3">
-            <span class="mock-mono">11111</span>
-            <span>Earthbound Organic Spinach</span>
-            <span>spinach</span>
+            <span class="mock-mono">20010</span>
+            <span>HDPE Pellets 50lb Natural</span>
+            <span>resin</span>
             <span class="mock-badge med">MED</span>
           </div>
           <div class="mock-row anim-row-4">
-            <span class="mock-mono">22222</span>
-            <span>Organic Hass Avocado 4ct</span>
-            <span>avocado</span>
+            <span class="mock-mono">20013</span>
+            <span>Polypropylene Resin 50lb Bag</span>
+            <span>polypropylene</span>
             <span class="mock-badge low">LOW ▾</span>
           </div>
         </div>
@@ -65,7 +65,7 @@
     <!-- FRAME 2: Disruption detected -->
     <div class="frame" [class.active]="currentFrame === 2">
       <div class="mock-nav">
-        <div class="mock-brand"><span class="mock-mark">H</span> HERMES</div>
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
         <div class="mock-links">Alerts &nbsp;·&nbsp; Upload &nbsp;·&nbsp; SKU Status</div>
       </div>
       <div class="mock-body mock-body-center">
@@ -79,7 +79,7 @@
           <div class="mock-pipe-step anim-step-2">
             <div class="mock-pipe-icon">&#9656;</div>
             <div>Commodity extracted</div>
-            <div class="mock-pipe-sub">romaine lettuce · frost · Salinas Valley</div>
+            <div class="mock-pipe-sub">steel · mill outage · Gary, Indiana</div>
           </div>
           <div class="mock-pipe-arrow anim-arrow-2">&#8594;</div>
           <div class="mock-pipe-step anim-step-3">
@@ -104,7 +104,7 @@
     <!-- FRAME 3: Alert received -->
     <div class="frame" [class.active]="currentFrame === 3">
       <div class="mock-nav">
-        <div class="mock-brand"><span class="mock-mark">H</span> HERMES</div>
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
         <div class="mock-links"><u>Alerts</u> &nbsp;·&nbsp; Upload &nbsp;·&nbsp; SKU Status</div>
       </div>
       <div class="mock-body">
@@ -119,24 +119,24 @@
             <span></span><span>Headline</span><span>Date</span><span>Status</span>
           </div>
           <div class="mock-row mock-row-dim">
-            <span>▸</span><span>Avocado drought — Michoacán, Mexico</span><span>Jun 12</span>
+            <span>▸</span><span>Copper strike — Antofagasta port, Chile</span><span>Jun 5</span>
             <span class="mock-badge-outline">Useful</span>
           </div>
           <div class="mock-row mock-row-dim">
-            <span>▸</span><span>Tomato blight — Florida panhandle</span><span>Jun 10</span>
+            <span>▸</span><span>Cardboard OCC index spike — Northeast US</span><span>Jun 10</span>
             <span class="mock-badge-outline">Useful</span>
           </div>
           <div class="mock-row mock-alert-new anim-alert">
             <span>▾</span>
-            <span><strong>Romaine frost — Salinas Valley, CA</strong></span>
+            <span><strong>Steel mill outage — Gary, Indiana</strong></span>
             <span>Jun 14</span>
             <span class="mock-badge new">NEW</span>
           </div>
           <div class="mock-alert-detail anim-detail">
-            <div class="mock-detail-label">Affected Products</div>
-            <div class="mock-detail-items">— Dole Romaine Hearts 3ct &nbsp;&nbsp; — Fresh Express Caesar Kit</div>
+            <div class="mock-detail-label">Affected Components</div>
+            <div class="mock-detail-items">— Hot Rolled Coil 48" &nbsp;&nbsp; — Cold Rolled Sheet 4x8</div>
             <div class="mock-detail-label" style="margin-top:6px">Recommendations</div>
-            <div class="mock-detail-items">1. Consider building buffer inventory before the price spike...</div>
+            <div class="mock-detail-items">1. Pre-purchase 6–8 weeks of coil inventory at current spot pricing...</div>
           </div>
         </div>
       </div>
@@ -145,18 +145,18 @@
     <!-- FRAME 4: Feedback loop -->
     <div class="frame" [class.active]="currentFrame === 4">
       <div class="mock-nav">
-        <div class="mock-brand"><span class="mock-mark">H</span> HERMES</div>
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
         <div class="mock-links"><u>Alerts</u> &nbsp;·&nbsp; Upload &nbsp;·&nbsp; SKU Status</div>
       </div>
       <div class="mock-body">
-        <div class="mock-page-title">ALERTS <span class="mock-muted">/ Romaine frost — Salinas Valley</span></div>
+        <div class="mock-page-title">ALERTS <span class="mock-muted">/ Steel mill outage — Gary, Indiana</span></div>
         <div class="mock-alert-card">
-          <div class="mock-detail-label">Affected Products</div>
-          <div class="mock-detail-items">— Dole Romaine Hearts 3ct (SKU 12345)</div>
-          <div class="mock-detail-items">— Fresh Express Caesar Kit (SKU 67890)</div>
+          <div class="mock-detail-label">Affected Components</div>
+          <div class="mock-detail-items">— Hot Rolled Steel Coil 48" Wide (SKU 10010)</div>
+          <div class="mock-detail-items">— Cold Rolled Steel Sheet 4x8 Gr50 (SKU 10011)</div>
           <div class="mock-detail-label" style="margin-top:8px">Recommendations</div>
-          <div class="mock-detail-items">1. Consider building buffer inventory on romaine SKUs.</div>
-          <div class="mock-detail-items">2. You may want to contact suppliers in Arizona.</div>
+          <div class="mock-detail-items">1. Pre-purchase 6–8 weeks of coil inventory at current spot pricing.</div>
+          <div class="mock-detail-items">2. Contact secondary service centers to confirm spot availability.</div>
           <div class="mock-feedback">
             <span class="mock-feedback-label">Was this alert useful?</span>
             <button class="mock-fb-btn yes anim-fb-yes">✓ Yes</button>
@@ -201,6 +201,7 @@
 
   <!-- ── Step label + progress bar ── -->
   <div class="tour-footer">
+    <span class="module-badge module-{{ frames[currentFrame].moduleClass }}">{{ frames[currentFrame].module }}</span>
     <span class="frame-label">{{ currentFrame + 1 }} / {{ frames.length }} — {{ frames[currentFrame].label }}</span>
   </div>
   <div class="progress-track">

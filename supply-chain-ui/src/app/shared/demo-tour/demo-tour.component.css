@@ -55,15 +55,11 @@
 }
 
 .mock-mark {
-  width: 26px; height: 26px;
-  background: var(--black);
-  color: var(--white);
-  font-style: italic;
-  font-size: 16px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .mock-links {
@@ -441,7 +437,23 @@
   padding: 6px 16px;
   border-top: 1px solid var(--border-light);
   background: var(--grey-50);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+
+.module-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+.module-chart   { background: rgba(127,200,248,.15); color: #2a7db5; border: 1px solid rgba(127,200,248,.4); }
+.module-beacon  { background: rgba(248,176,124,.15); color: #b56a2a; border: 1px solid rgba(248,176,124,.4); }
+.module-polaris { background: rgba(176,124,248,.15); color: #7a2ab5; border: 1px solid rgba(176,124,248,.4); }
 
 .frame-label {
   font-size: 10px;

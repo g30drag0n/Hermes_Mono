@@ -15,11 +15,11 @@ export class DemoTourComponent implements OnInit, OnDestroy {
   progress     = 0;
 
   readonly frames = [
-    { label: 'Upload your SKU catalog',        duration: 5200 },
-    { label: 'AI maps products to commodities', duration: 5200 },
-    { label: 'Disruption detected',             duration: 5200 },
-    { label: 'Alert received',                  duration: 5200 },
-    { label: 'Close the feedback loop',         duration: 5200 },
+    { label: 'Upload your supply chain data',      duration: 5200, module: 'Chart',   moduleClass: 'chart'   },
+    { label: 'AI maps parts to commodities',      duration: 5200, module: 'Chart',   moduleClass: 'chart'   },
+    { label: 'Disruption detected',               duration: 5200, module: 'Beacon',  moduleClass: 'beacon'  },
+    { label: 'Alert received',                    duration: 5200, module: 'Beacon',  moduleClass: 'beacon'  },
+    { label: 'Close the feedback loop',           duration: 5200, module: 'Polaris', moduleClass: 'polaris' },
   ];
 
   private autoTimer: any;

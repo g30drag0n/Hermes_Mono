@@ -26,64 +26,64 @@ export function mockDataInterceptor(req: HttpRequest<unknown>, next: HttpHandler
 
 // ── Commodity reference list (for upload page) ───────────────────
 const MOCK_COMMODITY_LIST: string[] = [
-  'Apples', 'Avocados', 'Bananas', 'Beef', 'Butter', 'Cheese',
-  'Chicken', 'Coffee', 'Corn', 'Eggs', 'Lettuce', 'Milk',
-  'Olive Oil', 'Orange Juice', 'Pork', 'Rice', 'Salmon',
-  'Soybeans', 'Sugar', 'Tomatoes', 'Wheat',
+  'Aluminum', 'Cardboard', 'Chemicals', 'Copper', 'Fuel',
+  'Lubricants', 'Lumber', 'Natural Gas', 'Nylon', 'Paper',
+  'Polypropylene', 'Resin', 'Rubber', 'Semiconductors', 'Steel',
 ];
 
-// ── Mock SKU catalog (37 SKUs across 9 categories) ───────────────
+// ── Mock SKU catalog (37 SKUs across 10 categories) ──────────────
 const MOCK_SKUS: SkuUpload[] = [
-  // Produce — Tomatoes
-  { id: 1,  storeId: 'store-001', skuId: 'SKU-10041', skuName: 'Beefsteak Tomatoes 1lb',          commodity: 'Tomatoes',     brand: null,                   supplier: 'Fresh Farms Co.',            uom: 'LB',    category: 'Produce' },
-  { id: 2,  storeId: 'store-001', skuId: 'SKU-10042', skuName: 'Roma Tomatoes 2lb Bag',            commodity: 'Tomatoes',     brand: null,                   supplier: 'Fresh Farms Co.',            uom: 'BAG',   category: 'Produce' },
-  { id: 3,  storeId: 'store-001', skuId: 'SKU-10043', skuName: 'Cherry Tomatoes 1pt',              commodity: 'Tomatoes',     brand: 'Little Gems',          supplier: 'Little Gems Organics',       uom: 'PT',    category: 'Produce' },
-  // Produce — Lettuce
-  { id: 4,  storeId: 'store-001', skuId: 'SKU-10050', skuName: 'Iceberg Lettuce Head',             commodity: 'Lettuce',      brand: null,                   supplier: 'Valley Green LLC',           uom: 'EA',    category: 'Produce' },
-  { id: 5,  storeId: 'store-001', skuId: 'SKU-10051', skuName: 'Romaine Hearts 3pk',               commodity: 'Lettuce',      brand: 'Earthbound Farm',      supplier: 'Earthbound Farm',            uom: 'PK',    category: 'Produce' },
-  // Produce — Avocados
-  { id: 6,  storeId: 'store-001', skuId: 'SKU-10060', skuName: 'Hass Avocados 4ct',                commodity: 'Avocados',     brand: null,                   supplier: 'Calavo Growers',             uom: 'CT',    category: 'Produce' },
-  { id: 7,  storeId: 'store-001', skuId: 'SKU-10061', skuName: 'Organic Avocado Each',             commodity: 'Avocados',     brand: 'Organic Valley',       supplier: 'Calavo Growers',             uom: 'EA',    category: 'Produce' },
-  // Produce — Bananas & Apples
-  { id: 8,  storeId: 'store-001', skuId: 'SKU-10070', skuName: 'Cavendish Bananas 3lb',            commodity: 'Bananas',      brand: 'Dole',                 supplier: 'Dole Food Company',          uom: 'LB',    category: 'Produce' },
-  { id: 9,  storeId: 'store-001', skuId: 'SKU-10071', skuName: 'Organic Bananas Loose',            commodity: 'Bananas',      brand: null,                   supplier: 'Dole Food Company',          uom: 'LB',    category: 'Produce' },
-  { id: 10, storeId: 'store-001', skuId: 'SKU-10080', skuName: 'Gala Apples 3lb Bag',              commodity: 'Apples',       brand: null,                   supplier: 'Stemilt Growers',            uom: 'BAG',   category: 'Produce' },
-  { id: 11, storeId: 'store-001', skuId: 'SKU-10081', skuName: 'Honeycrisp Apples 2lb',            commodity: 'Apples',       brand: null,                   supplier: 'Stemilt Growers',            uom: 'LB',    category: 'Produce' },
-  // Dairy — Milk
-  { id: 12, storeId: 'store-001', skuId: 'SKU-20010', skuName: 'Whole Milk 1 Gallon',              commodity: 'Milk',         brand: 'Horizon Organic',      supplier: 'Dean Foods',                 uom: 'GAL',   category: 'Dairy' },
-  { id: 13, storeId: 'store-001', skuId: 'SKU-20011', skuName: '2% Reduced Fat Milk 1gal',         commodity: 'Milk',         brand: 'Darigold',             supplier: 'Dean Foods',                 uom: 'GAL',   category: 'Dairy' },
-  { id: 14, storeId: 'store-001', skuId: 'SKU-20012', skuName: 'Oat Milk Original 64oz',           commodity: null,           brand: 'Oatly',                supplier: 'Oatly AB',                   uom: 'FL OZ', category: 'Dairy Alternatives' },
-  // Dairy — Butter & Cheese
-  { id: 15, storeId: 'store-001', skuId: 'SKU-20020', skuName: 'Unsalted Butter 1lb',              commodity: 'Butter',       brand: 'Kerrygold',            supplier: 'Ornua Co-op',                uom: 'LB',    category: 'Dairy' },
-  { id: 16, storeId: 'store-001', skuId: 'SKU-20021', skuName: 'Salted Butter 4 Sticks',           commodity: 'Butter',       brand: 'Land O Lakes',         supplier: 'Land O Lakes Inc.',          uom: 'PK',    category: 'Dairy' },
-  { id: 17, storeId: 'store-001', skuId: 'SKU-20030', skuName: 'Sharp Cheddar Block 8oz',          commodity: 'Cheese',       brand: 'Tillamook',            supplier: 'Tillamook County Creamery',  uom: 'OZ',    category: 'Dairy' },
-  { id: 18, storeId: 'store-001', skuId: 'SKU-20031', skuName: 'Shredded Mozzarella 16oz',         commodity: 'Cheese',       brand: 'Sargento',             supplier: 'Sargento Foods',             uom: 'OZ',    category: 'Dairy' },
-  { id: 19, storeId: 'store-001', skuId: 'SKU-20032', skuName: 'Grated Parmesan 8oz',              commodity: 'Cheese',       brand: null,                   supplier: 'BelGioioso Cheese',          uom: 'OZ',    category: 'Dairy' },
-  // Dairy — Eggs
-  { id: 20, storeId: 'store-001', skuId: 'SKU-20040', skuName: 'Large Grade A Eggs 12ct',          commodity: 'Eggs',         brand: null,                   supplier: 'Cal-Maine Foods',            uom: 'DZ',    category: 'Dairy' },
-  { id: 21, storeId: 'store-001', skuId: 'SKU-20041', skuName: 'Free Range Eggs 18ct',             commodity: 'Eggs',         brand: "Pete and Gerry's",     supplier: 'NestFresh Eggs',             uom: 'CT',    category: 'Dairy' },
-  { id: 22, storeId: 'store-001', skuId: 'SKU-20042', skuName: 'Organic Pasture Raised Eggs 12ct', commodity: 'Eggs',         brand: 'Vital Farms',          supplier: 'Vital Farms',                uom: 'DZ',    category: 'Dairy' },
-  // Meat & Seafood
-  { id: 23, storeId: 'store-001', skuId: 'SKU-30010', skuName: 'Ground Beef 80/20 1lb',            commodity: 'Beef',         brand: null,                   supplier: 'JBS USA LLC',                uom: 'LB',    category: 'Meat & Seafood' },
-  { id: 24, storeId: 'store-001', skuId: 'SKU-30011', skuName: 'Lean Ground Beef 93/7 1lb',        commodity: 'Beef',         brand: "Laura's Lean",         supplier: 'JBS USA LLC',                uom: 'LB',    category: 'Meat & Seafood' },
-  { id: 25, storeId: 'store-001', skuId: 'SKU-30020', skuName: 'Boneless Chicken Breast 2lb',      commodity: 'Chicken',      brand: null,                   supplier: 'Tyson Foods',                uom: 'LB',    category: 'Meat & Seafood' },
-  { id: 26, storeId: 'store-001', skuId: 'SKU-30021', skuName: 'Chicken Thighs Bone-In 2.5lb',     commodity: 'Chicken',      brand: 'Perdue',               supplier: 'Perdue Farms',               uom: 'LB',    category: 'Meat & Seafood' },
-  { id: 27, storeId: 'store-001', skuId: 'SKU-30030', skuName: 'Atlantic Salmon Fillet 1lb',       commodity: 'Salmon',       brand: null,                   supplier: 'Mowi ASA',                   uom: 'LB',    category: 'Meat & Seafood' },
-  // Bakery & Grains
-  { id: 28, storeId: 'store-001', skuId: 'SKU-40010', skuName: 'All-Purpose Flour 5lb',            commodity: 'Wheat',        brand: 'King Arthur',          supplier: 'King Arthur Baking Co.',     uom: 'LB',    category: 'Bakery & Grains' },
-  { id: 29, storeId: 'store-001', skuId: 'SKU-40011', skuName: 'Whole Wheat Bread Flour 5lb',      commodity: 'Wheat',        brand: 'Gold Medal',           supplier: 'General Mills',              uom: 'LB',    category: 'Bakery & Grains' },
-  { id: 30, storeId: 'store-001', skuId: 'SKU-40020', skuName: 'Long Grain White Rice 5lb',        commodity: 'Rice',         brand: "Uncle Ben's",          supplier: 'Mars Food US',               uom: 'LB',    category: 'Bakery & Grains' },
-  { id: 31, storeId: 'store-001', skuId: 'SKU-40021', skuName: 'Jasmine Rice 10lb Bag',            commodity: 'Rice',         brand: 'Mahatma',              supplier: 'American Rice Inc.',         uom: 'BAG',   category: 'Bakery & Grains' },
-  // Oils & Beverages
-  { id: 32, storeId: 'store-001', skuId: 'SKU-50010', skuName: 'Extra Virgin Olive Oil 16.9oz',    commodity: 'Olive Oil',    brand: 'California Olive Ranch', supplier: 'California Olive Ranch',   uom: 'FL OZ', category: 'Oils & Condiments' },
-  { id: 33, storeId: 'store-001', skuId: 'SKU-50011', skuName: 'Pure Olive Oil 32oz',              commodity: 'Olive Oil',    brand: 'Bertolli',             supplier: 'Deoleo USA',                 uom: 'FL OZ', category: 'Oils & Condiments' },
-  { id: 34, storeId: 'store-001', skuId: 'SKU-60010', skuName: 'Orange Juice 52oz No Pulp',        commodity: 'Orange Juice', brand: 'Tropicana',            supplier: 'PepsiCo Inc.',               uom: 'FL OZ', category: 'Beverages' },
-  { id: 35, storeId: 'store-001', skuId: 'SKU-60011', skuName: 'Orange Juice 59oz Original',       commodity: 'Orange Juice', brand: 'Simply Orange',        supplier: 'Coca-Cola Company',          uom: 'FL OZ', category: 'Beverages' },
-  { id: 36, storeId: 'store-001', skuId: 'SKU-70010', skuName: 'Ground Coffee Medium Roast 12oz',  commodity: 'Coffee',       brand: 'Folgers',              supplier: 'J.M. Smucker Co.',           uom: 'OZ',    category: 'Beverages' },
-  { id: 37, storeId: 'store-001', skuId: 'SKU-70011', skuName: 'Whole Bean Dark Roast 32oz',       commodity: 'Coffee',       brand: 'Starbucks',            supplier: 'Starbucks Corp.',            uom: 'OZ',    category: 'Beverages' },
-  // Unmatched — SKUs the AI couldn't confidently assign
-  { id: 38, storeId: 'store-001', skuId: 'SKU-80010', skuName: 'Sea Salt Kettle Chips 8oz',        commodity: null,           brand: 'Kettle Brand',         supplier: 'Campbell Soup Company',      uom: 'OZ',    category: 'Snacks' },
-  { id: 39, storeId: 'store-001', skuId: 'SKU-80011', skuName: 'Plain Greek Yogurt 32oz',          commodity: null,           brand: 'Chobani',              supplier: 'Chobani LLC',                uom: 'OZ',    category: 'Dairy' },
+  // Raw Metals — Steel
+  { id: 1,  storeId: 'facility-001', skuId: 'SKU-10010', skuName: 'Hot Rolled Steel Coil 48" Wide',      commodity: 'Steel',          brand: null,                    supplier: 'Nucor Corporation',              uom: 'COIL', category: 'Raw Metals' },
+  { id: 2,  storeId: 'facility-001', skuId: 'SKU-10011', skuName: 'Cold Rolled Steel Sheet 4x8 Gr50',   commodity: 'Steel',          brand: null,                    supplier: 'Steel Technologies LLC',         uom: 'SHEET', category: 'Raw Metals' },
+  { id: 3,  storeId: 'facility-001', skuId: 'SKU-10012', skuName: 'Steel Round Bar 1" Dia x 12\'',      commodity: 'Steel',          brand: null,                    supplier: 'Metals USA',                     uom: 'BAR',  category: 'Raw Metals' },
+  // Raw Metals — Aluminum
+  { id: 4,  storeId: 'facility-001', skuId: 'SKU-10020', skuName: 'Aluminum Sheet 1/8" 4x8',            commodity: 'Aluminum',       brand: null,                    supplier: 'Alcoa Corporation',              uom: 'SHEET', category: 'Raw Metals' },
+  { id: 5,  storeId: 'facility-001', skuId: 'SKU-10021', skuName: 'Aluminum T-Slot Extrusion 8\'',      commodity: 'Aluminum',       brand: '80/20',                 supplier: '80/20 Inc.',                     uom: 'EA',   category: 'Raw Metals' },
+  // Raw Metals — Copper
+  { id: 6,  storeId: 'facility-001', skuId: 'SKU-10030', skuName: 'Copper Wire 10 AWG 500ft Spool',     commodity: 'Copper',         brand: 'Belden',                supplier: 'Belden Inc.',                    uom: 'SPOOL', category: 'Raw Metals' },
+  { id: 7,  storeId: 'facility-001', skuId: 'SKU-10031', skuName: 'Copper Tube 1/2" OD 20ft',           commodity: 'Copper',         brand: null,                    supplier: 'Mueller Industries',             uom: 'EA',   category: 'Raw Metals' },
+  // Resins & Plastics
+  { id: 8,  storeId: 'facility-001', skuId: 'SKU-20010', skuName: 'HDPE Pellets Natural 50lb Bag',      commodity: 'Resin',          brand: null,                    supplier: 'LyondellBasell Industries',      uom: 'BAG',  category: 'Plastics' },
+  { id: 9,  storeId: 'facility-001', skuId: 'SKU-20011', skuName: 'LDPE Film Grade Pellets 50lb',       commodity: 'Resin',          brand: null,                    supplier: 'ExxonMobil Chemical',            uom: 'BAG',  category: 'Plastics' },
+  { id: 10, storeId: 'facility-001', skuId: 'SKU-20012', skuName: 'PVC Compound Rigid Grade 25lb',      commodity: 'Resin',          brand: null,                    supplier: 'Westlake Chemical Corp.',        uom: 'BAG',  category: 'Plastics' },
+  { id: 11, storeId: 'facility-001', skuId: 'SKU-20013', skuName: 'Polypropylene Homopolymer 50lb',     commodity: 'Polypropylene',  brand: null,                    supplier: 'ExxonMobil Chemical',            uom: 'BAG',  category: 'Plastics' },
+  { id: 12, storeId: 'facility-001', skuId: 'SKU-20014', skuName: 'Nylon 6/6 Pellets 55lb',             commodity: 'Nylon',          brand: null,                    supplier: 'BASF Corporation',               uom: 'BAG',  category: 'Plastics' },
+  // Lubricants
+  { id: 13, storeId: 'facility-001', skuId: 'SKU-30010', skuName: 'Industrial Gear Oil ISO 220 5gal',   commodity: 'Lubricants',     brand: 'Mobil',                 supplier: 'ExxonMobil Lubricants',          uom: 'GAL',  category: 'Lubricants' },
+  { id: 14, storeId: 'facility-001', skuId: 'SKU-30011', skuName: 'Hydraulic Fluid ISO 46 55gal',       commodity: 'Lubricants',     brand: 'Shell Tellus',          supplier: 'Shell Lubricants',               uom: 'GAL',  category: 'Lubricants' },
+  // Chemicals
+  { id: 15, storeId: 'facility-001', skuId: 'SKU-30020', skuName: 'Isopropyl Alcohol 99% 55gal',        commodity: 'Chemicals',      brand: null,                    supplier: 'Univar Solutions',               uom: 'GAL',  category: 'Chemicals' },
+  { id: 16, storeId: 'facility-001', skuId: 'SKU-30021', skuName: 'Sodium Hydroxide 50% 330gal',        commodity: 'Chemicals',      brand: null,                    supplier: 'Olin Corporation',               uom: 'GAL',  category: 'Chemicals' },
+  { id: 17, storeId: 'facility-001', skuId: 'SKU-30022', skuName: 'Acetone Industrial Grade 55gal',     commodity: 'Chemicals',      brand: null,                    supplier: 'Univar Solutions',               uom: 'GAL',  category: 'Chemicals' },
+  // Packaging
+  { id: 18, storeId: 'facility-001', skuId: 'SKU-40010', skuName: 'Corrugated Box 12x10x8 Bndl/25',    commodity: 'Cardboard',      brand: null,                    supplier: 'WestRock Company',               uom: 'BNDL', category: 'Packaging' },
+  { id: 19, storeId: 'facility-001', skuId: 'SKU-40011', skuName: 'Corrugated Box 18x14x12 Bndl/25',   commodity: 'Cardboard',      brand: null,                    supplier: 'International Paper',            uom: 'BNDL', category: 'Packaging' },
+  { id: 20, storeId: 'facility-001', skuId: 'SKU-40012', skuName: 'Heavy Duty Box 24x18x18 Bndl/25',   commodity: 'Cardboard',      brand: null,                    supplier: 'Pratt Industries',               uom: 'BNDL', category: 'Packaging' },
+  // Fasteners (Steel commodity)
+  { id: 21, storeId: 'facility-001', skuId: 'SKU-50010', skuName: 'Hex Bolt M10x50 Gr8.8 Box/100',     commodity: 'Steel',          brand: 'Würth',                 supplier: 'Würth Group',                    uom: 'BOX',  category: 'Fasteners' },
+  { id: 22, storeId: 'facility-001', skuId: 'SKU-50011', skuName: 'Hex Nut M10 Zinc Plated Box/100',   commodity: 'Steel',          brand: 'Fastenal',              supplier: 'Fastenal Company',               uom: 'BOX',  category: 'Fasteners' },
+  { id: 23, storeId: 'facility-001', skuId: 'SKU-50012', skuName: 'Self-Tap Screw #8x1/2 Box/500',     commodity: 'Steel',          brand: 'ITW',                   supplier: 'Illinois Tool Works',            uom: 'BOX',  category: 'Fasteners' },
+  // Semiconductors & Electronics
+  { id: 24, storeId: 'facility-001', skuId: 'SKU-60010', skuName: 'MCU 32-bit STM32F4 Reel/250',       commodity: 'Semiconductors', brand: 'STMicro',               supplier: 'STMicroelectronics',             uom: 'REEL', category: 'Electronics' },
+  { id: 25, storeId: 'facility-001', skuId: 'SKU-60011', skuName: 'MOSFET N-Ch 60V 20A Reel/800',      commodity: 'Semiconductors', brand: 'Vishay',                supplier: 'Vishay Intertechnology',         uom: 'REEL', category: 'Electronics' },
+  { id: 26, storeId: 'facility-001', skuId: 'SKU-60012', skuName: 'Cap 100uF 25V Electrolytic Reel/500', commodity: 'Semiconductors', brand: 'Murata',              supplier: 'Murata Manufacturing Co.',       uom: 'REEL', category: 'Electronics' },
+  // Rubber & Seals
+  { id: 27, storeId: 'facility-001', skuId: 'SKU-70010', skuName: 'V-Belt A48 (Each)',                  commodity: 'Rubber',         brand: 'Gates',                 supplier: 'Gates Corporation',              uom: 'EA',   category: 'Rubber & Seals' },
+  { id: 28, storeId: 'facility-001', skuId: 'SKU-70011', skuName: 'O-Ring Assortment Kit 325pc',        commodity: 'Rubber',         brand: 'Parker',                supplier: 'Parker Hannifin Corp.',          uom: 'KIT',  category: 'Rubber & Seals' },
+  // Lumber
+  { id: 29, storeId: 'facility-001', skuId: 'SKU-80010', skuName: 'Douglas Fir 2x4x8\' Stud',          commodity: 'Lumber',         brand: null,                    supplier: 'Weyerhaeuser Company',           uom: 'EA',   category: 'Lumber' },
+  { id: 30, storeId: 'facility-001', skuId: 'SKU-80011', skuName: 'Plywood 3/4" 4x8 Sheet',            commodity: 'Lumber',         brand: null,                    supplier: 'Georgia-Pacific LLC',            uom: 'SHEET', category: 'Lumber' },
+  { id: 31, storeId: 'facility-001', skuId: 'SKU-80012', skuName: 'OSB Board 7/16" 4x8 Sheet',         commodity: 'Lumber',         brand: null,                    supplier: 'LP Building Products',           uom: 'SHEET', category: 'Lumber' },
+  // Fuel
+  { id: 32, storeId: 'facility-001', skuId: 'SKU-90010', skuName: 'Diesel Fuel #2 55gal Drum',         commodity: 'Fuel',           brand: null,                    supplier: 'World Fuel Services',            uom: 'GAL',  category: 'Fuel & Energy' },
+  { id: 33, storeId: 'facility-001', skuId: 'SKU-90011', skuName: 'Propane Industrial 33lb Cylinder',  commodity: 'Natural Gas',    brand: null,                    supplier: 'AmeriGas Partners',              uom: 'CYL',  category: 'Fuel & Energy' },
+  // Paper & Labels
+  { id: 34, storeId: 'facility-001', skuId: 'SKU-90020', skuName: 'Thermal Label 4x6" Roll/250',       commodity: 'Paper',          brand: 'Brady',                 supplier: 'Brady Corporation',              uom: 'ROLL', category: 'Paper & Labels' },
+  { id: 35, storeId: 'facility-001', skuId: 'SKU-90021', skuName: 'Kraft Paper Roll 48"x900\'',        commodity: 'Paper',          brand: null,                    supplier: 'Uline',                          uom: 'ROLL', category: 'Paper & Labels' },
+  // Unmatched — parts the AI couldn't confidently assign
+  { id: 36, storeId: 'facility-001', skuId: 'SKU-99010', skuName: 'Anti-Static Foam Sheet 2"x24"x48"', commodity: null,            brand: 'Tekni-Plex',            supplier: 'Tekni-Plex Inc.',                uom: 'SHEET', category: 'Packaging Inserts' },
+  { id: 37, storeId: 'facility-001', skuId: 'SKU-99011', skuName: 'Cable Tie Assortment Bag/250',      commodity: null,             brand: 'HellermannTyton',       supplier: 'HellermannTyton',                uom: 'BAG',  category: 'Hardware' },
 ];
 
 // ── Mock alert log (10 alerts, newest first) ─────────────────────
@@ -92,13 +92,13 @@ const MOCK_SKUS: SkuUpload[] = [
 const MOCK_ALERTS: AlertLog[] = [
   {
     id: 1,
-    storeId: 'store-001',
-    skuId: 'SKU-10060',
-    headline: 'Supply Alert — Avocados harvest shortfall in Michoacán reduces forward availability by ~30%',
+    storeId: 'facility-001',
+    skuId: 'SKU-20010',
+    headline: 'Supply Alert — Resin ethylene cracker outage at Port Arthur facility constrains Gulf Coast HDPE supply',
     suggestions: JSON.stringify([
-      'Pre-order 3–4 weeks of safety stock from your primary distributor before constraints reach retail.',
-      'Request a price-lock extension from Calavo Growers on open purchase orders through end of June.',
-      'Flag SKU-10060 and SKU-10061 for potential out-of-stock risk starting Jun 28 — alert category managers.',
+      'Pre-order 4–6 weeks of HDPE safety stock from secondary resin distributors before spot prices escalate.',
+      'Notify production planning of the potential HDPE shortage; flag SKU-20010 and SKU-20011 as at-risk.',
+      'Request a price-hold on open purchase orders from LyondellBasell through end of Q3.',
     ]),
     sentAt: '2026-06-14T08:22:00Z',
     useful: null,
@@ -106,13 +106,13 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 2,
-    storeId: 'store-001',
-    skuId: 'SKU-20040',
-    headline: 'Supply Alert — Eggs HPAI detection at major Iowa facility may constrain regional shell egg supply',
+    storeId: 'facility-001',
+    skuId: 'SKU-60010',
+    headline: 'Supply Alert — Semiconductors Taiwan Strait shipping delays extend IC component lead times by 3–5 weeks',
     suggestions: JSON.stringify([
-      'Increase SKU-20040 safety stock by 15–20% ahead of potential regional allocation.',
-      'Identify a secondary egg supplier outside the affected Iowa production cluster as a contingency.',
-      'Monitor USDA daily flock report; restrict promotional featuring until supply picture clarifies.',
+      'Assess current MCU safety stock levels and build 8–12 weeks of buffer inventory immediately.',
+      'Contact STMicroelectronics regional rep to confirm on-hand availability and alternate part qualification status.',
+      'Begin evaluation of pin-compatible MCUs from alternate suppliers as a risk hedge.',
     ]),
     sentAt: '2026-06-13T14:05:00Z',
     useful: null,
@@ -120,13 +120,13 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 3,
-    storeId: 'store-001',
-    skuId: 'SKU-30020',
-    headline: 'Supply Alert — Chicken avian influenza outbreak expands to three additional Midwest counties',
+    storeId: 'facility-001',
+    skuId: 'SKU-10010',
+    headline: 'Supply Alert — Steel blast furnace maintenance delay in Indiana reduces hot-rolled coil output through Q3',
     suggestions: JSON.stringify([
-      'Expect 5–10% spot price increase on boneless chicken breast within 2 weeks based on comparable 2024 event.',
-      'Front-load Q3 chicken orders at current contract pricing before distributor surcharges apply.',
-      'Consider temporary substitution promotions on pork or plant-based protein SKUs to manage margin.',
+      'Pre-purchase 6–8 weeks of hot-rolled coil inventory at current spot pricing before mill-level tightening.',
+      'Confirm open orders with Nucor are locked at contract pricing; escalate any at-risk POs to procurement lead.',
+      'Identify secondary service center capacity (Steel Technologies, Metals USA) for spot buys if primary allocation is cut.',
     ]),
     sentAt: '2026-06-12T09:47:00Z',
     useful: null,
@@ -134,13 +134,13 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 4,
-    storeId: 'store-001',
-    skuId: 'SKU-70010',
-    headline: 'Supply Alert — Coffee Brazilian frost event projected to damage up to 12% of Arabica crop forecast',
+    storeId: 'facility-001',
+    skuId: 'SKU-80010',
+    headline: 'Supply Alert — Lumber BC wildfire smoke event shuts two major sawmill operations in British Columbia',
     suggestions: JSON.stringify([
-      'Lock in Q3/Q4 green coffee contracts at current futures prices before harvest estimates are revised downward.',
-      'Review private-label coffee supplier exposure — confirm whether their sourcing is Brazil-heavy.',
-      'Prepare consumer-facing messaging on any retail price adjustments if farmgate costs exceed 8% increase.',
+      'Accelerate Q3 lumber purchases to capture current pricing before regional mill disruption propagates to spot markets.',
+      'Identify secondary lumber suppliers in the US Pacific Northwest or US South as contingency sources.',
+      'Alert project management of a potential 2–3 week delivery delay on lumber-dependent construction timelines.',
     ]),
     sentAt: '2026-06-10T11:30:00Z',
     useful: true,
@@ -148,13 +148,13 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 5,
-    storeId: 'store-001',
-    skuId: 'SKU-10050',
-    headline: 'Supply Alert — Lettuce voluntary recall issued for Arizona Yuma growing region due to E. coli risk',
+    storeId: 'facility-001',
+    skuId: 'SKU-10020',
+    headline: 'Supply Alert — Aluminum Pacific Northwest smelter power curtailment reduces regional ingot availability by ~15%',
     suggestions: JSON.stringify([
-      'Remove SKU-10050 (Iceberg) and SKU-10051 (Romaine) from shelves immediately pending confirmation of lot numbers.',
-      'Source emergency replacement supply from California Salinas Valley growers outside the affected zone.',
-      'Issue shelf signage and update store website; monitor FDA advisory for affected date codes.',
+      'Source spot aluminum sheet from Midwestern service centers to offset reduced Pacific Northwest supply.',
+      'Confirm whether the current Alcoa contract includes allocation protection under force-majeure scenarios.',
+      'Review near-term part designs for opportunities to substitute with steel or composite alternatives.',
     ]),
     sentAt: '2026-06-08T07:15:00Z',
     useful: true,
@@ -162,13 +162,13 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 6,
-    storeId: 'store-001',
-    skuId: 'SKU-40010',
-    headline: 'Supply Alert — Wheat severe drought conditions in Kansas winter wheat belt threaten June harvest yields',
+    storeId: 'facility-001',
+    skuId: 'SKU-10030',
+    headline: 'Supply Alert — Copper Chilean mine strike enters day 12; Antofagasta port concentrate exports halted',
     suggestions: JSON.stringify([
-      'Pre-purchase flour inventory for 6–8 weeks at current pricing before millers adjust contract rates.',
-      'Review bakery supplier agreements — most have force-majeure clauses that may allow price renegotiation.',
-      'Evaluate whether store-brand bread pricing needs adjustment if input costs rise more than 10%.',
+      'Pre-purchase copper wire and tube inventory for 4–6 weeks at current pricing before spot increases land.',
+      'Check LME copper futures; consider hedging open copper exposure if the strike extends beyond 30 days.',
+      'Notify electrical subcontractors and wiring harness suppliers of potential price escalation.',
     ]),
     sentAt: '2026-06-05T16:00:00Z',
     useful: true,
@@ -176,27 +176,27 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 7,
-    storeId: 'store-001',
-    skuId: 'SKU-10041',
-    headline: 'Supply Alert — Tomatoes extended rainfall in Florida delays June harvest by an estimated 2–3 weeks',
+    storeId: 'facility-001',
+    skuId: 'SKU-30020',
+    headline: 'Supply Alert — Chemicals Gulf Coast production shutdown during Hurricane Beryl track reduces IPA and acetone supply',
     suggestions: JSON.stringify([
-      'Notify category managers of expected tomato supply gap beginning Jun 15 through approximately Jul 1.',
-      'Temporarily source vine-ripened tomatoes from California to maintain shelf fill during the delay.',
-      'Consider increasing SKU-10042 (Roma) order quantities — Roma supplieres in Mexico are unaffected.',
+      'Issue 90-day purchase orders on IPA and acetone immediately to secure pre-storm inventory at contract pricing.',
+      'Identify domestic alternative chemical distributors in the Midwest and mid-Atlantic as backup sourcing.',
+      'Alert manufacturing operations of a potential 1–2 week chemical supply gap if the shutdown extends.',
     ]),
     sentAt: '2026-06-02T10:20:00Z',
     useful: true,
-    actionTaken: 'Notified buying team',
+    actionTaken: 'Notified procurement team',
   },
   {
     id: 8,
-    storeId: 'store-001',
-    skuId: 'SKU-30030',
-    headline: 'Supply Alert — Salmon Norwegian sea lice treatment cycle forecast to reduce Q2 Atlantic harvest volume',
+    storeId: 'facility-001',
+    skuId: 'SKU-90010',
+    headline: 'Supply Alert — Fuel Gulf Coast refinery turnaround season drives diesel spot price premium of 12 cents per gallon',
     suggestions: JSON.stringify([
-      'Expect 5–8% spot price premium on fresh Atlantic salmon through late June; factor into weekly ad planning.',
-      'Evaluate Chilean or Canadian farmed salmon as a short-term price hedge.',
-      'Communicate potential margin compression to seafood department buyer.',
+      'No immediate sourcing action required — seasonal turnaround premium expected to normalize by end of month.',
+      'Consider pre-purchasing diesel contracts if fleet operations exceed 50,000 gallons per month.',
+      'Monitor EIA weekly petroleum report for sustained price signals before escalating to procurement action.',
     ]),
     sentAt: '2026-05-29T13:45:00Z',
     useful: false,
@@ -204,27 +204,27 @@ const MOCK_ALERTS: AlertLog[] = [
   },
   {
     id: 9,
-    storeId: 'store-001',
-    skuId: 'SKU-20010',
-    headline: 'Supply Alert — Milk USDA feed cost index rises 8% — farmgate price increase likely within 60 days',
+    storeId: 'facility-001',
+    skuId: 'SKU-40010',
+    headline: 'Supply Alert — Cardboard OCC recovered fiber index rises 22% following Northeast recycling program disruptions',
     suggestions: JSON.stringify([
-      'Model retail price pass-through scenarios at +4% and +7% fluid milk cost increases.',
-      'Notify dairy buyer of expected farmgate price revision and review contract floor pricing with Dean Foods.',
-      'Consider advancing next order cycle by one week to capture current pricing before adjustments.',
+      'Advance Q3 corrugated box orders by 3–4 weeks to lock in current pricing before box plant surcharges take effect.',
+      'Evaluate packaging redesign opportunities to reduce material weight or switch to alternative formats.',
+      'Notify warehouse and shipping teams of the potential cardboard cost increase in the monthly operations review.',
     ]),
     sentAt: '2026-05-25T09:00:00Z',
     useful: true,
-    actionTaken: 'Notified buying team',
+    actionTaken: 'Adjusted order quantity',
   },
   {
     id: 10,
-    storeId: 'store-001',
-    skuId: 'SKU-30010',
-    headline: 'Supply Alert — Beef cattle disease quarantine in Texas panhandle lifted; disruption risk averted',
+    storeId: 'facility-001',
+    skuId: 'SKU-20013',
+    headline: 'Supply Alert — Polypropylene planned maintenance at Bayport TX facility reduces PP resin output for 3 weeks',
     suggestions: JSON.stringify([
-      'No immediate procurement action required — quarantine lifted after 72 hours with no spread confirmed.',
-      'Resume normal ground beef order cadence; spot prices expected to normalize within the week.',
-      'File this event in your supplier risk log for JBS USA with a 30-day monitoring note.',
+      'No immediate action needed — maintenance is scheduled and most distributors are carrying buffer stock.',
+      'Confirm with ExxonMobil Chemical that open POs are protected from allocation cuts during the window.',
+      'Monitor polypropylene spot pricing; escalate if spot exceeds contract price by more than 5%.',
     ]),
     sentAt: '2026-05-22T08:30:00Z',
     useful: false,

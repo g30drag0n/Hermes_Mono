@@ -9,7 +9,7 @@ const ACTIONS = [
   'Ordered extra inventory',
   'Found alternative supplier',
   'Adjusted order quantity',
-  'Notified buying team',
+  'Notified procurement team',
   'Other',
 ];
 

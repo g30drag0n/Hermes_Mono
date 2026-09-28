@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
@@ -14,8 +14,12 @@ import { AuthService } from '../../services/auth.service';
 export class NavComponent {
   storeId: string;
 
-  constructor(public auth: AuthService) {
+  constructor(public auth: AuthService, private router: Router) {
     this.storeId = auth.getStoreId();
+  }
+
+  goHome() {
+    this.router.navigate(['/']);
   }
 
   onStoreChange() {

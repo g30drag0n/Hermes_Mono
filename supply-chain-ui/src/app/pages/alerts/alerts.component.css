@@ -27,3 +27,62 @@
   padding: 3px 0;
   line-height: 1.6;
 }
+
+.stats-row {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Live monitoring card */
+.stat-card-live {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.live-pulse-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 6px 0 4px;
+}
+
+.live-pulse-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #00b37e;
+}
+
+.live-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  border: 2px solid #00b37e;
+  animation: pulse-expand 2s ease-out infinite;
+  opacity: 0;
+}
+
+.live-pulse-delay {
+  animation-delay: 0.9s;
+}
+
+@keyframes pulse-expand {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+.live-active-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #00b37e;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}

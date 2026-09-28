@@ -25,17 +25,18 @@
     <!-- OVERVIEW -->
     <section id="overview" class="help-section">
       <div class="section-eyebrow">Introduction</div>
-      <h2 class="section-title">What is Hermes?</h2>
+      <h2 class="section-title">What is Astrolabe?</h2>
       <p class="section-body">
-        Hermes monitors produce commodity disruptions — droughts, frosts, port delays,
-        and other supply events — and automatically alerts your team when the products
-        you carry are at risk. Think of it as an early warning system that sits between
-        commodity markets and your store's purchasing decisions.
+        Astrolabe is an end-to-end supply chain intelligence platform for industrial
+        operators — three coordinated systems that track commodity markets, match
+        disruptions to your specific parts, and continuously sharpen with your
+        team's feedback.
       </p>
       <p class="section-body">
-        Instead of hearing about a romaine shortage from your distributor after prices
-        have already moved, Hermes gives you a head start — with specific product impact
-        and recommended actions your team can take immediately.
+        <strong>Chart</strong> maps your parts catalog to a live commodity knowledge graph.
+        <strong>Beacon</strong> detects disruptions and fires component-level alerts.
+        <strong>Polaris</strong> learns from your team's feedback to surface what matters
+        and suppress the noise.
       </p>
 
       <!-- Simple flow -->
@@ -51,7 +52,7 @@
         </div>
         <div class="pipeline-arrow">→</div>
         <div class="pipeline-step">
-          <div class="step-label">Your products matched</div>
+          <div class="step-label">Your parts matched</div>
           <div class="step-sub">By SKU catalog</div>
         </div>
         <div class="pipeline-arrow">→</div>
@@ -75,7 +76,7 @@
       <div class="section-eyebrow">Setup</div>
       <h2 class="section-title">Getting Started</h2>
       <p class="section-body">
-        Hermes needs to know what products your store carries before it can alert you.
+        Astrolabe needs to know what materials and parts your facility sources before it can alert you.
         Setup is a one-time process that takes about 15 minutes.
       </p>
 
@@ -83,19 +84,19 @@
         <div class="step-card">
           <div class="step-num">01</div>
           <div class="step-content">
-            <div class="step-name">Your store is registered</div>
-            <p>An Odyssean Labs admin sets up your store with your notification email
-            and Slack channel. You don't need to do this yourself. Your Store ID
+            <div class="step-name">Your facility is registered</div>
+            <p>An Wandrel Labs admin sets up your facility with your notification email
+            and Slack channel. You don't need to do this yourself. Your Facility ID
             will be provided to you — enter it in the top navigation bar to load your data.</p>
           </div>
         </div>
         <div class="step-card">
           <div class="step-num">02</div>
           <div class="step-content">
-            <div class="step-name">Upload your product catalog</div>
-            <p>Go to <strong>Upload</strong> and drop in your product list as a CSV file.
-            Hermes reads each product name and automatically identifies which commodity
-            it belongs to — romaine lettuce, tomatoes, avocados, etc. You review the
+            <div class="step-name">Upload your parts catalog</div>
+            <p>Go to <strong>Upload</strong> and drop in your parts list as a CSV file.
+            Astrolabe reads each part name and automatically identifies which commodity
+            category it belongs to — steel, copper, resins, etc. You review the
             results before anything is saved.</p>
           </div>
         </div>
@@ -103,7 +104,7 @@
           <div class="step-num">03</div>
           <div class="step-content">
             <div class="step-name">Start receiving alerts</div>
-            <p>Once your catalog is confirmed, Hermes begins monitoring immediately.
+            <p>Once your catalog is confirmed, Astrolabe begins monitoring immediately.
             Alerts arrive by email and Slack as soon as a relevant disruption is detected.</p>
           </div>
         </div>
@@ -120,22 +121,22 @@
       </p>
 
       <div class="alert-example">
-        <div class="alert-ex-header">Supply Chain Alert — Romaine Lettuce Frost in Salinas Valley</div>
+        <div class="alert-ex-header">Supply Chain Alert — Steel Mill Outage Reduces Hot-Rolled Coil Availability</div>
         <div class="alert-ex-body">
           <div class="alert-ex-section">
-            <div class="alert-ex-label">Affected Products</div>
-            <div>— Dole Romaine Hearts 3ct</div>
-            <div>— Fresh Express Caesar Kit</div>
+            <div class="alert-ex-label">Affected Components</div>
+            <div>— Hot Rolled Steel Coil 48" Wide (SKU-10010)</div>
+            <div>— Cold Rolled Steel Sheet 4x8 Gr50 (SKU-10011)</div>
           </div>
           <div class="alert-ex-section">
-            <div class="alert-ex-label">Affected Store Items</div>
-            <div>— Store-made Caesar Salad Kit</div>
+            <div class="alert-ex-label">Affected Assemblies</div>
+            <div>— Fabricated Steel Bracket Assembly</div>
           </div>
           <div class="alert-ex-section">
             <div class="alert-ex-label">Recommended Actions</div>
-            <div>1. Consider building buffer inventory on romaine products before prices rise.</div>
-            <div>2. You may want to contact alternative suppliers in Arizona or Mexico.</div>
-            <div>3. Consider temporarily substituting with iceberg lettuce in store-made items.</div>
+            <div>1. Pre-purchase 6–8 weeks of coil inventory at current spot pricing before mill allocation tightens.</div>
+            <div>2. Contact secondary steel service centers to confirm spot availability and pricing.</div>
+            <div>3. Review production schedules for steel-dependent assemblies and flag at-risk delivery commitments.</div>
           </div>
         </div>
       </div>
@@ -152,7 +153,7 @@
       <div class="section-eyebrow">Important</div>
       <h2 class="section-title">The Feedback Loop</h2>
       <p class="section-body">
-        After reading an alert, take 10 seconds to tell Hermes whether it was useful
+        After reading an alert, take 10 seconds to tell Astrolabe whether it was useful
         and what action your team took. This is the single most valuable thing you
         can do as a user.
       </p>
@@ -170,17 +171,17 @@
           <div class="step-num">02</div>
           <div class="step-content">
             <div class="step-name">What did you do?</div>
-            <p>If useful, select the action your team took — ordered extra stock,
+            <p>If useful, select the action your team took — ordered extra inventory,
             found an alternative supplier, adjusted order quantities, or notified
-            the buying team.</p>
+            the procurement team.</p>
           </div>
         </div>
       </div>
 
       <div class="info-box">
         <div class="info-box-title">Why this matters</div>
-        Every response you record teaches Hermes what good looks like for your store.
-        Over time, the recommendations become more specific to your buying patterns,
+        Every response you record teaches Astrolabe what good looks like for your operation.
+        Over time, the recommendations become more specific to your procurement patterns,
         your supplier relationships, and the disruption types that actually affect you.
         The more feedback you provide, the smarter the system gets.
       </div>
@@ -191,12 +192,12 @@
       <div class="section-eyebrow">Reference</div>
       <h2 class="section-title">SKU Status Page</h2>
       <p class="section-body">
-        The SKU Status page shows every product currently loaded in Hermes for your store.
-        Use it to verify your catalog looks correct and that products are being monitored.
+        The SKU Status page shows every part currently loaded in Astrolabe for your facility.
+        Use it to verify your catalog looks correct and that parts are being monitored.
       </p>
       <p class="section-body">
         A product tagged with a commodity label (e.g.
-        <span class="badge badge-teal">romaine lettuce</span>) is actively monitored.
+        <span class="badge badge-teal">steel</span>) is actively monitored.
         A product showing <span class="badge badge-low">unmatched</span> was not
         recognized — it won't trigger any alerts until it's reassigned. Contact your
         admin or re-upload your catalog to fix unmatched products.
@@ -214,8 +215,8 @@
 
       <div class="faq-list">
         <div class="faq-item">
-          <div class="faq-q">How do I set my active store?</div>
-          <div class="faq-a">Type your Store ID into the field in the top navigation bar and press Enter. All pages will load data for that store. Your Store ID is provided by your Odyssean Labs admin.</div>
+          <div class="faq-q">How do I set my active facility?</div>
+          <div class="faq-a">Type your Facility ID into the field in the top navigation bar and press Enter. All pages will load data for that facility. Your Facility ID is provided by your Wandrel Labs admin.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Some of my products show as "unmatched" — is that a problem?</div>
@@ -223,11 +224,11 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">How quickly do alerts arrive after a disruption?</div>
-          <div class="faq-a">Typically within minutes. Hermes monitors feeds continuously and fires alerts as soon as a commodity disruption is confirmed against your product catalog.</div>
+          <div class="faq-a">Typically within minutes. Astrolabe monitors feeds continuously and fires alerts as soon as a commodity disruption is confirmed against your product catalog.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Can alerts go to Slack instead of just email?</div>
-          <div class="faq-a">Yes — if a Slack channel was configured for your store during setup, alerts are sent to both email and Slack simultaneously.</div>
+          <div class="faq-a">Yes — if a Slack channel was configured for your facility during setup, alerts are sent to both email and Slack simultaneously.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Can I add new products after the initial upload?</div>
@@ -235,7 +236,7 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">Who do I contact if something looks wrong?</div>
-          <div class="faq-a">Reach out to your Odyssean Labs contact. Include the Store ID, the alert or product in question, and a brief description of the issue.</div>
+          <div class="faq-a">Reach out to your Wandrel Labs contact. Include the Store ID, the alert or product in question, and a brief description of the issue.</div>
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import { OnboardingService } from '../../services/onboarding.service';
+import { AlertService } from '../../services/alert.service';
 import { AuthService } from '../../services/auth.service';
 import { SkuUpload } from '../../models/sku.model';
 
@@ -21,9 +23,11 @@ export class SkuStatusComponent implements OnInit {
   filterCommodity = '';
   filterText      = '';
   commodities: string[] = [];
+  activeAlertSkus = new Set<string>();
 
   constructor(
     private onboarding: OnboardingService,
+    private alertSvc: AlertService,
     public  auth: AuthService
   ) {}
 
@@ -31,18 +35,25 @@ export class SkuStatusComponent implements OnInit {
 
   load() {
     const storeId = this.auth.getStoreId();
-    if (!storeId) { this.error = 'Set a Store ID in the nav bar first.'; return; }
+    if (!storeId) { this.error = 'Set a Facility ID in the nav bar first.'; return; }
 
     this.loading = true;
     this.error   = '';
-    this.onboarding.listSkus(storeId).subscribe({
-      next: data => {
-        this.skus = data;
-        this.commodities = [...new Set(data.map(s => s.commodity).filter(Boolean))] as string[];
+
+    forkJoin({
+      skus:   this.onboarding.listSkus(storeId),
+      alerts: this.alertSvc.getAlerts(storeId),
+    }).subscribe({
+      next: ({ skus, alerts }) => {
+        this.skus = skus;
+        this.commodities = [...new Set(skus.map(s => s.commodity).filter(Boolean))] as string[];
+        this.activeAlertSkus = new Set(
+          alerts.filter(a => a.useful == null && a.skuId).map(a => a.skuId)
+        );
         this.applyFilter();
         this.loading = false;
       },
-      error: () => { this.error = 'Failed to load SKUs.'; this.loading = false; }
+      error: () => { this.error = 'Failed to load data.'; this.loading = false; }
     });
   }
 

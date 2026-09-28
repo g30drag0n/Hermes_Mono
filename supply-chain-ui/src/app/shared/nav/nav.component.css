@@ -23,17 +23,9 @@
 .brand-mark {
   width: 34px;
   height: 34px;
-  background: var(--black);
-  color: var(--white);
-  font-family: var(--font);
-  font-size: 20px;
-  font-weight: 900;
-  font-style: italic;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: -1px;
+  display: block;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .brand-text {

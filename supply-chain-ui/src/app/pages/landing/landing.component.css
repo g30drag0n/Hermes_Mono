@@ -28,17 +28,9 @@
 .landing-mark {
   width: 56px;
   height: 56px;
-  background: var(--white);
-  color: var(--black);
-  font-family: var(--font);
-  font-size: 34px;
-  font-weight: 900;
-  font-style: italic;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: -2px;
+  display: block;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .landing-wordmark {
