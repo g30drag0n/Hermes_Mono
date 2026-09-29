@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
-// Replace with your deployed Azure Function URL after `func azure functionapp publish`
-const QUOTE_API_URL = 'https://astrolabe-quote-fn-hfgpgzh8e0a2gbd6.westus3-01.azurewebsites.net/api/requestquote';
+const QUOTE_API_URL = environment.quoteApiUrl;
 
 @Component({
   selector: 'app-landing',
