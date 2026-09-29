@@ -20,6 +20,7 @@ export class DemoTourComponent implements OnInit, OnDestroy {
     { label: 'Disruption detected',               duration: 5200, module: 'Beacon',  moduleClass: 'beacon'  },
     { label: 'Alert received',                    duration: 5200, module: 'Beacon',  moduleClass: 'beacon'  },
     { label: 'Close the feedback loop',           duration: 5200, module: 'Polaris', moduleClass: 'polaris' },
+    { label: 'Your operation\'s risk profile',    duration: 5200, module: 'Polaris', moduleClass: 'polaris' },
   ];
 
   private autoTimer: any;

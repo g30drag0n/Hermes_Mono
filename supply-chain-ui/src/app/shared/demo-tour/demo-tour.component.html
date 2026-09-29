@@ -172,6 +172,58 @@
       </div>
     </div>
 
+    <!-- FRAME 5: Polaris risk intelligence profile -->
+    <div class="frame" [class.active]="currentFrame === 5">
+      <div class="mock-nav">
+        <div class="mock-brand"><img src="assets/wandrel-logo.svg" class="mock-mark" alt=""> ASTROLABE</div>
+        <div class="mock-links">Alerts &nbsp;·&nbsp; Upload &nbsp;·&nbsp; <u>Polaris</u></div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-page-title">POLARIS <span class="mock-muted">/ Risk Intelligence</span></div>
+        <div class="mock-stats-row">
+          <div class="mock-stat">
+            <div class="mock-stat-label">Alerts Rated</div>
+            <div class="mock-stat-val">47</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-label">Accuracy Trend</div>
+            <div class="mock-stat-val green">↑ 84%</div>
+          </div>
+          <div class="mock-stat">
+            <div class="mock-stat-label">Months Active</div>
+            <div class="mock-stat-val">6</div>
+          </div>
+        </div>
+        <div class="mock-exposure-table">
+          <div class="mock-exposure-head">
+            <span>Commodity</span><span>Events (6 mo)</span><span>Trend</span><span>Alert Quality</span>
+          </div>
+          <div class="mock-exposure-row anim-exp-row-1">
+            <span>Steel</span>
+            <span class="mock-mono">3</span>
+            <span class="mock-trend up">↑ Rising</span>
+            <span class="mock-badge high">HIGH</span>
+          </div>
+          <div class="mock-exposure-row anim-exp-row-2">
+            <span>Resin</span>
+            <span class="mock-mono">2</span>
+            <span class="mock-trend neutral">→ Stable</span>
+            <span class="mock-badge med">MED</span>
+          </div>
+          <div class="mock-exposure-row anim-exp-row-3">
+            <span>Copper</span>
+            <span class="mock-mono">1</span>
+            <span class="mock-trend neutral">→ Stable</span>
+            <span class="mock-badge-outline">LOW</span>
+          </div>
+        </div>
+        <div class="mock-insight anim-insight">
+          <div class="mock-detail-label">Polaris Insight</div>
+          <div class="mock-insight-body">Steel alerts are your highest-signal category — your team has acted on all 3 in 6 months. Polaris is now prioritizing steel disruptions above other commodities for your facility.</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Pause indicator -->
     <div class="pause-overlay" [class.visible]="!isPlaying">
       <div class="pause-icon">&#9646;&#9646;</div>

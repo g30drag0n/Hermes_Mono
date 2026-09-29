@@ -370,6 +370,62 @@
 
 .mock-mono { font-family: var(--mono); font-size: 10px; }
 
+/* ── Exposure table (frame 5) ───────────────────────────────── */
+.mock-exposure-table {
+  border: 1px solid var(--border-light);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.mock-exposure-head {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px 80px;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--grey-100);
+  border-bottom: 1.5px solid var(--black);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mock-exposure-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px 80px;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: center;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.mock-exposure-row:last-child { border-bottom: none; }
+
+.mock-trend         { font-size: 10px; font-weight: 700; }
+.mock-trend.up      { color: var(--green); }
+.mock-trend.neutral { color: var(--grey-500); }
+
+/* ── Insight card (frame 5) ─────────────────────────────────── */
+.mock-insight {
+  border-left: 3px solid #b07cf8;
+  padding: 10px 14px;
+  background: rgba(176,124,248,.07);
+  opacity: 0;
+}
+
+.mock-insight-body {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--grey-700);
+  margin-top: 4px;
+}
+
+/* ── Stat value color variants ──────────────────────────────── */
+.mock-stat-val.green { color: var(--green); }
+
 /* ── Pause overlay ──────────────────────────────────────────── */
 .pause-overlay {
   position: absolute;
@@ -535,3 +591,9 @@
 @keyframes actionIn {
   to { opacity: 1; }
 }
+
+/* Frame 5 exposure rows + insight card */
+.frame.active .anim-exp-row-1 { animation: rowIn 0.3s ease 0.3s forwards; }
+.frame.active .anim-exp-row-2 { animation: rowIn 0.3s ease 0.5s forwards; }
+.frame.active .anim-exp-row-3 { animation: rowIn 0.3s ease 0.7s forwards; }
+.frame.active .anim-insight   { animation: fadeIn 0.4s ease 1.1s forwards; }
