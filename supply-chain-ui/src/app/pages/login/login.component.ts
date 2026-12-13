@@ -24,14 +24,6 @@ export class LoginComponent {
     this.error   = '';
     this.loading = true;
 
-    if (this.username === 'brydaigh' && this.password === 'REDACTED') {
-      localStorage.setItem('sc_token',    'dev-bypass-token');
-      localStorage.setItem('sc_username', this.username);
-      localStorage.setItem('sc_store_id', this.storeId || 'store-001');
-      this.router.navigate(['/alerts']);
-      return;
-    }
-
     this.auth.login(this.username, this.password, this.storeId).subscribe({
       next: () => this.router.navigate(['/alerts']),
       error: () => {

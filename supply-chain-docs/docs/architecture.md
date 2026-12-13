@@ -187,3 +187,6 @@ Azure PostgreSQL          (commodity_keyword, ingredient_upload, alert_log)
 | `SPRING_DATASOURCE_URL` | Postgres connection string |
 | `SPRING_DATASOURCE_USERNAME` | Postgres username |
 | `SPRING_DATASOURCE_PASSWORD` | Postgres password |
+| `JWT_SECRET` | Base64 HMAC key, at least 32 bytes decoded (onboarding-service, required) |
+| `ADMIN_USERNAME` | Admin login username (onboarding-service, required) |
+| `ADMIN_PASSWORD` | Admin login password (onboarding-service, required) |

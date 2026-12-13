@@ -10,6 +10,9 @@ import org.springframework.test.context.TestPropertySource;
     "SPRING_DATASOURCE_USERNAME=sa",
     "SPRING_DATASOURCE_PASSWORD=",
     "OPENAI_API_KEY=test",
+    "JWT_SECRET=dGVzdC1vbmx5LWp3dC1zZWNyZXQtbm90LWZvci1wcm9kdWN0aW9uLXVzZQ==",
+    "ADMIN_USERNAME=test-admin",
+    "ADMIN_PASSWORD=test-password",
     "spring.jpa.hibernate.ddl-auto=create-drop",
     "spring.datasource.driver-class-name=org.h2.Driver"
 })
